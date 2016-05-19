@@ -6,8 +6,6 @@
 * Single Machine Setup: Status
 * Slack?
 
-## Minutes Summary
-
 =====================
 #ciao-project Meeting
 =====================
