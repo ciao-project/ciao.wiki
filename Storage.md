@@ -11,7 +11,7 @@
 Initial implementation will utilize ceph.  ISCSI will be supported later.
 
 # flows
-1. Attach pre-created volume at launch
+## Attach pre-created volume at launch
 
 ### Controller
 * verify perm
@@ -22,7 +22,7 @@ Initial implementation will utilize ceph.  ISCSI will be supported later.
 * Pass to qemu if vm
 * Local mount if container
 
-2. Attach pre-created volume after launch
+## Attach pre-created volume after launch
 
 ### Controller
 * request will be made by UI using the /v2.1/​{tenant_id}​/servers/​{server_id}​/os-volume_attachments endpoint
