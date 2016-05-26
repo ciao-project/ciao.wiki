@@ -23,7 +23,7 @@ https://help.github.com/articles/defining-the-mergeability-of-pull-requests/
 https://github.com/blog/2051-protected-branches-and-required-status-checks
 
 We should have 2 gatekeepers for master who can merge pull requests after the required checks have passed: one in Europe and one in the US to spread out the time we can have coverage for. We should rotate gatekeepers every 2 weeks so that nobody gets burnt out on it.
-		
+[[Gatekeeper schedule]]		
 We could possibly use a github app called “https://github.com/integrations/pullapprove” and assign reviewers.  Disadvantage is the lack of flexibility.  You can set it to require only one of a group of people approve.  So - the 2 designated master gatekeepers would be on the list for approval.
 
 Additionally, each component will have it’s own gatekeeper.  We can document that since it would not change frequently.  Pull requests should be reviewed by component owner.  The master gatekeeper can chose to review or not. The master gatekeeper can also assign other people to review and require that review prior to merging.
