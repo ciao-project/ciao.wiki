@@ -40,11 +40,10 @@ In order for a pull request to be merged, all the status checks must pass.  In a
 
 1. All the patches have a SOB (we could automate this and make it a travis check if we wanted to)
 2. The patches were reviewed by the component owner at least
-3. Did the change introduce any new 3rd party dependencies?
-  
-* Verify that the license is compatible.
-* Verify that the package meets our standards for quality and security.
-* Ensure that the package is vendored.
-
+3. Did the change introduce any new 3rd party dependencies? 
+ * Verify that the license is compatible.
+ * Verify that the package meets our standards for quality and security.
+ * Ensure that the package is vendored.
 4. Does the pull request require any documentation changes either for architecture or usage?
 5. Any new functionality must have a unit test. Test coverage must not be lowered by the pull request.
+6. Make sure any new files have an appropriate copyright notice.
