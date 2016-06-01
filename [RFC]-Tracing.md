@@ -15,3 +15,7 @@ The Ciao tracing architecture is designed on top of the following requirements:
 * Privacy: SSNTP traces payloads should be discarded as they could contain confidential and personal tenant information.
 
 ##Architecture
+### Overview
+### Tracer
+### Trace Collector
+### API
