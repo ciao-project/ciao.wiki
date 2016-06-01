@@ -13,3 +13,5 @@ The Ciao tracing architecture is designed on top of the following requirements:
 * Minimal application level impact: While Ciao components can generate their own traces, we will instrument low level libraries like the SSNTP and networking ones.
 * Security: All traces should be encrypted and sent over a TLS link.
 * Privacy: SSNTP traces payloads should be discarded as they could contain confidential and personal tenant information.
+
+##Architecture
