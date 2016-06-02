@@ -17,11 +17,17 @@ The Ciao tracing architecture is designed on top of the following requirements:
 
 ##Architecture
 ### Overview
-The ciao tracing architecture goal is to gather and store all ciao components logs, traces, events and errors in a centralized database. As a consequence each ciao component and library should be able to generate and pass traces to an agent that will be responsible for locally gathering them. This agent is called a tracer.
-Each tracer pushes the locally queued traces to a pool of trace collectors, via a secure networking link.
+The ciao tracing architecture goal is to gather and store all ciao components logs, events and errors in a centralized database. As a consequence each ciao component and library should be able to generate and pass traces to an agent that will be responsible for locally gathering them. This agent is called a **tracer**.
+Each tracer pushes the locally queued traces to a pool of **trace collectors**, via a secure networking link.
 Trace collectors store the collected traces into a trace database:
 ![](https://raw.githubusercontent.com/sameo/images/master/Tracing%20architecture.png)
 ### Traces and spans
+One can look at a ciao trace as a tree where each node is a **span**. The edges in this tree represents a causal relationship between spans and a span is the basic ciao tracing unit. Each span has 0 or 1 parent and 0 or more children.
+The tracers will gather, queue and push YAML payloads that represent spans.
+#### Span
+Span name, id, parent id.
+Basic 
+#### Trace
 ### Tracer
 A go routine, with a go channel.
 ### Trace Collector
