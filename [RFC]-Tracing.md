@@ -37,11 +37,17 @@ A span contains the following information:
 * Span message, i.e. the actual log message
 Span name, id, parent id.
 Basic 
+
 #### Trace
+
 ### Tracer
 A go routine, with a go channel.
+
 ### Trace Collector
+
 ### Query
+
 ### Out-of-Band collection
+
 ### API
 ### 
