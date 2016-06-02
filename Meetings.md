@@ -5,6 +5,7 @@ Every week at 9am PST on freenode:#ciao-project.  Meetings will follow a loose [
 * 2016
  * [[Weekly-Meeting-2016-05-19]]
  * [[Weekly-Meeting-2016-05-26]]
+ * [[Weekly-Meeting-2016-06-02]]
 
 # [Other Meetings](#othermeetings)
 
