@@ -34,9 +34,16 @@ A span contains the following information:
 * Span UUID
 * Span parent UUID
 * Span creation timestamp
+* Ciao UUID
 * Span message, i.e. the actual log message
-Span name, id, parent id.
-Basic 
+
+For example, a root span would look like:
+
+```
+UUID: "c73322e8-d5fe-4d57-874c-dcee4fd368cd"
+Parent: "00000000-0000-0000-0000-000000000000"
+Created: "2013-09-23T13:53:12Z"
+```
 
 #### Trace
 
