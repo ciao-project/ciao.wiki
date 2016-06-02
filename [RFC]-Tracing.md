@@ -13,9 +13,19 @@ The Ciao tracing architecture is designed on top of the following requirements:
 * Minimal application level impact: While Ciao components can generate their own traces, we will instrument low level libraries like the SSNTP and networking ones.
 * Security: All traces should be encrypted and sent over a TLS link.
 * Privacy: SSNTP traces payloads should be discarded as they could contain confidential and personal tenant information.
+* External access: We should provide a secure and simple API for providing external access to the tracing data.
 
 ##Architecture
 ### Overview
+The ciao tracing architecture goal is to gather and store all ciao components logs, traces, events and errors in a centralized database. As a consequence each ciao component and library should be able to generate and pass traces to an agent that will be responsible for locally gathering them. This agent is called a tracer.
+Each tracer pushes the locally queued traces to a pool of trace collectors, via a secure networking link.
+Trace collectors store the collected traces into a trace database:
+![](https://raw.githubusercontent.com/sameo/images/master/Tracing%20architecture.png)
+### Traces and spans
 ### Tracer
+A go routine, with a go channel.
 ### Trace Collector
+### Query
+### Out-of-Band collection
 ### API
+### 
