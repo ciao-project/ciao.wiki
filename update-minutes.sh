@@ -14,4 +14,8 @@ printf "\n\n##Minutes\n" >> $minutes
 cat $fileprefix.txt >> $minutes
 
 printf "\n###Full IRC Log\n\n" >> $minutes
-cat $fileprefix.log.txt >> $minutes
+
+while IFS= read line
+do
+	printf "    $line\n" >> $minutes
+done <"$fileprefix.log.txt"
