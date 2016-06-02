@@ -21,10 +21,19 @@ The ciao tracing architecture goal is to gather and store all ciao components lo
 Each tracer pushes the locally queued traces to a pool of **trace collectors**, via a secure networking link.
 Trace collectors store the collected traces into a trace database:
 ![](https://raw.githubusercontent.com/sameo/images/master/Tracing%20architecture.png)
+This is loosely based on [Google's Dapper](http://research.google.com/pubs/pub36356.html) but simplified for the ciao network and setup. 
 ### Traces and spans
-One can look at a ciao trace as a tree where each node is a **span**. The edges in this tree represents a causal relationship between spans and a span is the basic ciao tracing unit. Each span has 0 or 1 parent and 0 or more children.
+One can look at a ciao trace as a tree where each node is a **span**. The edges in this tree represents a causal relationship between spans. A span is the basic ciao tracing unit and has 0 or 1 parent and 0 or more children.
 The tracers will gather, queue and push YAML payloads that represent spans.
 #### Span
+The basic ciao tracing unit is a **span**. A span represents ciao cluster event, and can be linked to other spans:
+* If span B is caused by span A, span B's parent will be span A.
+* A span can be the root of a ciao trace, and will have no parents.
+A span contains the following information:
+* Span UUID
+* Span parent UUID
+* Span creation timestamp
+* Span message, i.e. the actual log message
 Span name, id, parent id.
 Basic 
 #### Trace
