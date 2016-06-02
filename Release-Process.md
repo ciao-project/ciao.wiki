@@ -16,21 +16,13 @@ http://www.rubydoc.info/gems/github-release/0.1.3
 Because we are going to be doing fully automated test/release, we need to autogenerate release notes.  The release notes can contain a changelog as well as the results of the QA tests. If you want images, such as a graph, you can use image links, but we’d need to host the images somewhere. We would love to have graphs showing metrics of the nightly releases, but that would seem to require a custom website.
 
 # Merging and Reviewing
-Because the ciao master must always be ready to release, we should switch to pull requests only on master. We should switch our master branch to “protected” so that a pull request is required to pass all status checks before you can merge it. We can define which status checks must pass before merging is allowed.
+Because the ciao master must always be ready to release, we will push pull requests only on master. Our master branch is “protected” so that a pull request is required to pass all status checks before it can be merged.
 
-https://help.github.com/articles/defining-the-mergeability-of-pull-requests/
-
-https://github.com/blog/2051-protected-branches-and-required-status-checks
-
-We should have 2 gatekeepers for master who can merge pull requests after the required checks have passed: one in Europe and one in the US to spread out the time we can have coverage for. We should rotate gatekeepers every 2 weeks so that nobody gets burnt out on it.
+There are 2 gatekeepers for master who can merge pull requests after the required checks have passed: one in Europe and one in the US. Gatekeepers rotate every 2 weeks.
 
 [[Gatekeeper schedule]]		
 
-We could possibly use a github app called “https://github.com/integrations/pullapprove” and assign reviewers.  Disadvantage is the lack of flexibility.  You can set it to require only one of a group of people approve.  So - the 2 designated master gatekeepers would be on the list for approval.
-
-Additionally, each component will have it’s own gatekeeper.  We can document that since it would not change frequently.  Pull requests should be reviewed by component owner.  The master gatekeeper can chose to review or not. The master gatekeeper can also assign other people to review and require that review prior to merging.
-
-Can github pull requests be automatically assigned somehow?
+Additionally, each component has it’s own gatekeeper who is required to review the code for their component prior to merging.  The master gatekeeper can chose to review or not. The master gatekeeper may also assign other people to review and require that review prior to merging.
 
 If it’s your own code for your own component and you’re the master gatekeeper, it’d be best if the other gatekeeper reviewed and merged it.
 
