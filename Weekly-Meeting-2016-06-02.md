@@ -3,6 +3,7 @@
 * Release process
   * Should we start tagging and releasing next week ?
   * Automated Changelog
+* Define quality and security standard for imported 3rd party packages
 * bugs (10 minutes): pre-seed a list of new or priority up/down candidates into the agenda for meeting focus
  * prioritize
  * scrub
