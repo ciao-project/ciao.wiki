@@ -29,6 +29,7 @@ The tracers will gather, queue and push YAML payloads that represent spans.
 The basic ciao tracing unit is a **span**. A span represents ciao cluster event, and can be linked to other spans:
 * If span B is caused by span A, span B's parent will be span A.
 * A span can be the root of a ciao trace, and will have no parents.
+
 A span contains the following information:
 * Span UUID
 * Span parent UUID
