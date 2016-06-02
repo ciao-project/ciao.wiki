@@ -1,5 +1,8 @@
 ## Agenda
 * opens (5 minutes)
+* Release process
+  * Should we start tagging and releasing next week ?
+  * Automated Changelog
 * bugs (10 minutes): pre-seed a list of new or priority up/down candidates into the agenda for meeting focus
  * prioritize
  * scrub
