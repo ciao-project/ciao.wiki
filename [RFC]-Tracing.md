@@ -60,9 +60,24 @@ An trace tree simplified example for a simple START command would look like:
 ![](https://raw.githubusercontent.com/sameo/images/master/Ciao%20trace%20tree.png)
 
 ### Tracer
-A go routine, with a go channel.
+A ciao tracer role is to collect traces from a specific ciao component or library.
+In practice a ciao tracer is a go routine that listens to a dedicated go channel where the component
+pushes new traces through the tracing API. This go routine is implicitly created by the component
+when initially calling into the tracing API to get a new tracer.
+
+The tracer will queue traces in memory and will eventually push them back to the collector based on the
+following criteria:
+
+* Network bandwidth: In order to have a minimal impact on the control plane bandwidth, the traces should
+be sent back when bandwidth is available.
+* Pending queue length: The longer the pending traces queue is, the more information we may lose if the
+machine crashes. [TODO] Store traces temporarily.
+* Collection delay: Although traces collection delay is acceptable, one should not wait more than a few
+minutes before being able to query them.
 
 ### Trace Collector
+
+### Tracer and collectors network link
 
 ### Query
 
