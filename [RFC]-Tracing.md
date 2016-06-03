@@ -22,7 +22,7 @@ The ciao tracing architecture goal is to gather and store all ciao components lo
 Each tracer pushes the locally queued traces to a pool of **trace collectors**, via a secure networking link.
 Trace collectors store the collected traces into a trace database:
 ![](https://raw.githubusercontent.com/sameo/images/master/Tracing%20architecture.png)
-This is loosely based on [Google's Dapper](http://research.google.com/pubs/pub36356.html) but simplified for the ciao network and setup. 
+This is loosely based on [Google's Dapper](http://research.google.com/pubs/pub36356.html) but simplified for ciao's network and architecture. 
 
 ### Traces and spans
 One can look at a ciao trace as a tree where each node is a **span**. The edges in this tree represents a causal relationship between spans. A span is the basic ciao tracing unit and has 0 or 1 parent and 0 or more children.
