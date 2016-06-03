@@ -5,6 +5,7 @@
 **Development**
 * [[Release Process]]
 * [[QA]]
+* [[Vendoring FAQ]]
 
 **Architecture**
 * [[Storage]]
