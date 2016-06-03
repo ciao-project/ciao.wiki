@@ -85,16 +85,13 @@ This is a bit clunky at the moment.  Here's what you need to do.
 
 1. Add the dependency to your code as normal.  Presumably you'll go get the dependency into your $GOPATH.
 2. When you have your code working you need to decide which version of the dependency to use, and then edit the repos map at the top of ciao-vendor.go.  We'll update the tool soon to do this for you but for now you need to edit the file.  Let's say we wanted to vendor github.com/agtorre/gocolorize.  You'd do this by adding the following entry to the repos map
-
 ```
 "github.com/agtorre/gocolorize":     {"https://github.com/agtorre/gocolorize", "ece46eb", "MIT"},
 ```
-
-* "github.com/agtorre/gocolorize" is the location of the repository that contains the package in $GOPATH/src.
-* "https://github.com/agtorre/gocolorize" is the URL of the repository.  I'll remove this soon I think
-* "ece46eb" is the version of the repository to check out
-* "MIT" is the license.  We'll see if there is a way to detect this automatically.  For now you need to enter it by hand.
-
+** "github.com/agtorre/gocolorize" is the location of the repository that contains the package in $GOPATH/src.
+** "https://github.com/agtorre/gocolorize" is the URL of the repository.  I'll remove this soon I think
+** "ece46eb" is the version of the repository to check out
+** "MIT" is the license.  We'll see if there is a way to detect this automatically.  For now you need to enter it by hand.
 3. Run the ciao-vendor tool
 
 cd github.com/01org/ciao
