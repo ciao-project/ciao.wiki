@@ -54,7 +54,7 @@ i.e., five files.
 
 ## How do we vendor?
 
-It's too tricky and error prone to do this by hand so we need to use a tool.  Currently, I'm using a custom tool to do the vendoring, ciao-vendor/ciao-vendor.go.  If we find it too awkward to use or too painful to maintain we could move to a 3rd party tool (govendor seems to be closest to ciao-vendor).  Right now I like having the flexibility of a custom tool as we learn about vendoring and our dependencies.
+It's too tricky and error prone to do this by hand so we need to use a tool.  Currently, we're using a custom tool to do the vendoring, ciao-vendor/ciao-vendor.go.  If we find it too awkward to use or too painful to maintain we could move to a 3rd party tool (govendor seems to be closest to ciao-vendor).  Right now I like having the flexibility of a custom tool as we learn about vendoring and our dependencies.
 
 
 ## How do I get a list of ciao's dependencies?
