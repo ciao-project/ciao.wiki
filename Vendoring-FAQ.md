@@ -19,13 +19,10 @@ We can take advantage of this by storing the versions of the dependencies that w
 
 Basically, yes.  If we want our users to be able to work with ciao using wildcards, e.g.,
 
-go get -u github.com/01org/ciao/...
-
-go clean -i ./...
-
-go install ./...
-
-go test ./...
+`go get -u github.com/01org/ciao/...`
+`go clean -i ./...`
+`go install ./...`
+`go test ./...`
 
 we have to do this.
 
