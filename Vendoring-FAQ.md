@@ -115,3 +115,21 @@ Again this is a little clunky right now.  We'll add a special command for doing 
 4. go run ciao-vendor/ciao-vendor.go vendor
 5. go run ciao-vendor/ciao-vendor.go check
 6. Commit the changes to ciao-vendor.go and the vendor directory
+
+## How do I figure out who is using a given package?
+
+It can be useful to know which of the ciao and vendored packages depend on a given package.  For example, you might wish to remove a 3rd party dependency from ciao to reduce the maintenance overhead of the vendored packages.  You can only really do this if you know that the package in question is used by ciao components.  If it's also needed by a vendored package, you there's no point in removing it unless you also submit a PR to the upstream vendored package. ciao-vendor includes a command that prints the clients of a given package.
+
+For example,
+
+go run ciao-vendor/ciao-vendor.go uses github.com/01org/ciao/vendor/github.com/Sirupsen/logrus
+
+outputs
+
+```
+github.com/01org/ciao/ciao-launcher
+github.com/01org/ciao/vendor/github.com/docker/engine-api/client
+github.com/01org/ciao/vendor/github.com/docker/go-connections/tlsconfig
+```
+
+The packages that are outputted by this command use github.com/01org/ciao/vendor/github.com/Sirupsen/logrus either directly or indirectly.
