@@ -33,16 +33,18 @@ The basic ciao tracing unit is a **span**. A span represents ciao cluster event,
 A span contains the following information:
 * Span UUID
 * Span parent UUID
+* SSNTP UUID, i.e. the SSNTP UUID of the ciao component that created that span
 * Span creation timestamp
-* Ciao UUID
 * Span message, i.e. the actual log message
 
 For example, a root span would look like:
 
 ```
-UUID: "c73322e8-d5fe-4d57-874c-dcee4fd368cd"
-Parent: "00000000-0000-0000-0000-000000000000"
-Created: "2013-09-23T13:53:12Z"
+span_UUID: "c73322e8-d5fe-4d57-874c-dcee4fd368cd"
+parent_UUID: "00000000-0000-0000-0000-000000000000"
+ssntp_UUID: "b265f62b-e957-47fd-a0a2-6dc261c7315c"
+created: "2016-06-02T15:04:05.999999999Z07:00"
+message: "StartWorkload for tenant 53cdd9ef-228f-4ce1-911d-706c2b41454a"
 ```
 
 #### Trace
