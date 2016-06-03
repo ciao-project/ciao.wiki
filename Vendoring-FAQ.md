@@ -94,6 +94,7 @@ This is a bit clunky at the moment.  Here's what you need to do.
     * "ece46eb" is the version of the repository to check out
     * "MIT" is the license.  We'll see if there is a way to detect this automatically.  For now you need to enter it by hand.
 3. Run the ciao-vendor tool
+    
     cd github.com/01org/ciao
     
     go run ciao-vendor/ciao-vendor.go vendor
@@ -112,4 +113,4 @@ Again this is a little clunky right now.  We'll add a special command for doing 
 2. Delete the existing repo under the vendor directory.  So if we were going to update github.com/docker/distribution we'd do rm -rf vendor/github.com/docker/distribution
 3. go run ciao-vendor/ciao-vendor.go vendor
 4. go run ciao-vendor/ciao-vendor.go check
-5. commit the changes to ciao-vendor.go and the vendor directory
+5. Commit the changes to ciao-vendor.go and the vendor directory
