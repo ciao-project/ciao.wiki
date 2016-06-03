@@ -77,7 +77,7 @@ minutes before being able to query them.
 
 ### Trace Collector
 A trace collector is a network server receiving and gathering ciao traces from all tracers.
-One one hand it handles tracers as network clients and listens for new traces coming in, and
+One one hand it handles tracers as network clients and listens for new traces coming in and
 in the other hand it stores them into a dedicated tracing database. [TBD] Database structure
 and requirements.
 
@@ -86,10 +86,30 @@ can be several collectors running at the same time, each of them gathering trace
 of all tracers running in the cluster.
 
 ### Tracer and collectors network link
+Tracers and collectors are talking to each other through SSNTP by using one single event:
+TraceReport.
 
-### Query
+#### Why SSNTP and not HTTPS ?
+One could wonder if it makes sense to use a custom protocol like SSNTP instead of HTTPS.
+Here are a few reasons why we think SSNTP is better suited for the ciao tracing infrastructure:
+
+1. Efficiency: Ciao tracing main requirement is about having the smallest possible footprint.
+Using SSNTP for trace reports, any ciao component can hint its ciao tracer about the current
+SSNTP available bandwidth. This will allow tracers to push those reports while using SSNTP
+bandwidth when available, minimizing the tracing control plane impact.
+
+2. Minimal configuration: We can re-use **some** SSNTP certificates and avoid having to generate
+new HTTPS ones. For example, the controller certificate could be dual roled for controller and
+trace collector roles.
+
+3. Consistency: For consistency sake we want to use one single protocol through our control plane.
 
 ### Out-of-Band collection
 
-### API
-### 
+### Context propagation
+
+### APIs
+
+#### Ciao tracing library API
+
+#### Ciao tracing HTTPS endpoints
