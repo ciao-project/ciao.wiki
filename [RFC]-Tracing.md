@@ -124,7 +124,7 @@ To be used by ciao components and libraries:
 
 * `package trace`
 * `func NewTracer(ssntpUUID string) (*trace.Tracer, error)`
-* `func (tracer *Tracer)Trace(parentSpan string, format string, args ...interface{})`
+* `func (tracer *Tracer) Trace(parentSpan string, format string, args ...interface{})`
 
 #### Ciao tracing HTTPS endpoints
 [TBD]
