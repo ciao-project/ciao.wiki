@@ -55,7 +55,7 @@ A ciao trace is a logical tree where each node is a span and edges represent cau
 Only spans are collected by ciao tracers and pushed back to trace collectors. Actual ciao trace trees can be built
 by visualization tools based on each span UUID and parent UUID.
 
-A simplified trace tree example for a simple START command would look like:
+A simplified trace tree example for a START command would look like:
 
 ![](https://raw.githubusercontent.com/sameo/images/master/Ciao%20trace%20tree.png)
 
