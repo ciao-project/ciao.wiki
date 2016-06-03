@@ -76,6 +76,14 @@ machine crashes. [TODO] Store traces temporarily.
 minutes before being able to query them.
 
 ### Trace Collector
+A trace collector is a network server receiving and gathering ciao traces from all tracers.
+One one hand it handles tracers as network clients and listens for new traces coming in, and
+in the other hand it stores them into a dedicated tracing database. [TBD] Database structure
+and requirements.
+
+Since a trace collector only reads from tracers and only writes to the tracing database, there
+can be several collectors running at the same time, each of them gathering traces from a subset
+of all tracers running in the cluster.
 
 ### Tracer and collectors network link
 
