@@ -133,3 +133,5 @@ github.com/01org/ciao/vendor/github.com/docker/go-connections/tlsconfig
 ```
 
 The packages that are outputted by this command use github.com/01org/ciao/vendor/github.com/Sirupsen/logrus either directly or indirectly.
+
+To see only the packages that are directly dependant on the specified package, use the -d switch.
