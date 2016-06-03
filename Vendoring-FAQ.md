@@ -39,7 +39,7 @@ Originally, we were hoping to be able to create git submodules in the ciao/vendo
 We need to copy only the parts of the dependencies we use into the vendor sub folder.  For example, look at the $GOPATH/src/github.com/docker/distribution repo.  This repo contains multiple packages spanning 232 directories and 868 files.  We only want the github.com/docker/distribution/uuid package.  If you look at what is currently checked into ciao/vendor/github.com/docker/distribution you should see this:
 
 ```
-tree vendor/github.com/docker/distribution
+# tree vendor/github.com/docker/distribution
 vendor/github.com/docker/distribution/
 ├── AUTHORS
 ├── LICENSE
