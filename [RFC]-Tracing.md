@@ -105,6 +105,14 @@ trace collector roles.
 3. Consistency: For consistency sake we want to use one single protocol through our control plane.
 
 ### Out-of-Band collection
+Although we could use the existing SSNTP ciao network for reporting traces through the scheduler
+up to the controller, it makes much more sense to do out-of-band collection by having tracers
+and collectors connected together via a dedicated SSNTP network.
+
+Having all launcher traces going through the scheduler forwarding rules might have a measurable
+impact on the scheduler performances. Eventually the controller would also have to receives and
+process all those traces. In a out-of-band tracing architecture both the controller and scheduler
+components are not impacted by tracing except for pushing their own traces to their tracers.
 
 ### Context propagation
 
