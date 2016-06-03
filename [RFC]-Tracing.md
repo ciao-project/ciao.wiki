@@ -16,15 +16,18 @@ The Ciao tracing architecture is designed on top of the following requirements:
 * External access: We should provide a secure and simple API for providing external access to the tracing data.
 
 ##Architecture
+
 ### Overview
 The ciao tracing architecture goal is to gather and store all ciao components logs, events and errors in a centralized database. As a consequence each ciao component and library should be able to generate and pass traces to an agent that will be responsible for locally gathering them. This agent is called a **tracer**.
 Each tracer pushes the locally queued traces to a pool of **trace collectors**, via a secure networking link.
 Trace collectors store the collected traces into a trace database:
 ![](https://raw.githubusercontent.com/sameo/images/master/Tracing%20architecture.png)
 This is loosely based on [Google's Dapper](http://research.google.com/pubs/pub36356.html) but simplified for the ciao network and setup. 
+
 ### Traces and spans
 One can look at a ciao trace as a tree where each node is a **span**. The edges in this tree represents a causal relationship between spans. A span is the basic ciao tracing unit and has 0 or 1 parent and 0 or more children.
 The tracers will gather, queue and push YAML payloads that represent spans.
+
 #### Span
 The basic ciao tracing unit is a **span**. A span represents ciao cluster event, and can be linked to other spans:
 * If span B is caused by span A, span B's parent will be span A.
@@ -48,6 +51,13 @@ message: "StartWorkload for tenant 53cdd9ef-228f-4ce1-911d-706c2b41454a"
 ```
 
 #### Trace
+A ciao trace is a logical tree where each node is a span and edges represent causal relationships between spans.
+Only spans are collected by ciao tracers and pushed back to trace collectors. Actual ciao trace trees can be built
+by visualization tools based on each span UUID and parent UUID.
+
+An trace tree simplified example for a simple START command would look like:
+
+![](https://raw.githubusercontent.com/sameo/images/master/Ciao%20trace%20tree.png)
 
 ### Tracer
 A go routine, with a go channel.
