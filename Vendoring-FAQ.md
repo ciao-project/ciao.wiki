@@ -1,6 +1,6 @@
 ## Why do we need to vendor?
 
-ciao has dependencies on 3rd party packages that are not included in the Go standard library.  When you do a
+Ciao has dependencies on 3rd party packages that are not included in the Go standard library.  When you do a
 
 go get github.com/01org/ciao/...
 
@@ -20,8 +20,11 @@ We can take advantage of this by storing the versions of the dependencies that w
 Basically, yes.  If we want our users to be able to work with ciao using wildcards, e.g.,
 
 go get -u github.com/01org/ciao/...
+
 go clean -i ./...
+
 go install ./...
+
 go test ./...
 
 we have to do this.
