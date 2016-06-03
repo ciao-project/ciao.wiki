@@ -118,6 +118,13 @@ components are not impacted by tracing except for pushing their own traces to th
 
 ### APIs
 
-#### Ciao tracing library API
+#### Ciao tracing Go library API
+
+To be used by ciao components and libraries:
+
+* `package trace`
+* `func NewTracer(ssntpUUID string) (*trace.Tracer, error)`
+* `func (tracer *Tracer)Trace(parentSpan string, format string, args ...interface{})`
 
 #### Ciao tracing HTTPS endpoints
+[TBD]
