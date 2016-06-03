@@ -19,10 +19,13 @@ We can take advantage of this by storing the versions of the dependencies that w
 
 Basically, yes.  If we want our users to be able to work with ciao using wildcards, e.g.,
 
-`go get -u github.com/01org/ciao/...`
-`go clean -i ./...`
-`go install ./...`
-`go test ./...`
+go get -u github.com/01org/ciao/...
+
+go clean -i ./...
+
+go install ./...
+
+go test ./...
 
 we have to do this.
 
@@ -57,6 +60,7 @@ It's too tricky and error prone to do this by hand so we need to use a tool.  Cu
 ## How do I get a list of ciao's dependencies?
 
 cd github.com/01org/ciao
+
 go run ciao-vendor/ciao-vendor.go deps
 
 This will give you a list suitable for the IP plan, e.g.,
@@ -94,6 +98,7 @@ This is a bit clunky at the moment.  Here's what you need to do.
 3. Run the ciao-vendor tool
 
 cd github.com/01org/ciao
+
 go run ciao-vendor/ciao-vendor.go vendor
 
 This might take some time as it will download the latest version of gocolorize.
