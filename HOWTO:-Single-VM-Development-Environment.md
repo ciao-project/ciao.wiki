@@ -57,8 +57,8 @@ As you can see below the CNCI VM's will end up on the NATed network. The Tenant 
 - Create a VM with hostname **ciao-allinone** running on a NATed setup (virtual network 192.168.12.0/24)
 - From the host enable hairpin mode for the port on which your VM attaches to the linux bridge
 ```
-		sudo brctl show
-		sudo brctl hairpin <bridge> <port> on
+sudo brctl show
+sudo brctl hairpin <bridge> <port> on
 ```
 
     Note: If you shut down your machine or VM (redo this), as virt-manager will not persist this.
