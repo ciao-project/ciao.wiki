@@ -63,7 +63,11 @@ As you can see below the CNCI VM's will end up on the NATed network. The Tenant 
 
     Note: If you shut down your machine or VM (redo this), as virt-manager will not persist this.
 
-- In the VM go get ciao and switch to the [single machine branch](https://github.com/01org/ciao/tree/mcastelino/topic/singlemachine)
+- In the VM build ciao from sources 
+```
+$ cd $GOPATH/src
+$ go get -v -u github.com/01org/ciao/...
+```
 - Generate single machine certs
 ```
 ciao-cert -server -role scheduler -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify 
