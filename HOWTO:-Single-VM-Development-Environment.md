@@ -72,8 +72,8 @@ go install -v --tags '\''travis debug'\'' ./...
 - Generate single machine certs
 ```
 cd ~
-mkdir certs
-cd ~/certs
+mkdir local
+cd ~/local
 ciao-cert -server -role scheduler -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify 
 ciao-cert -role cnciagent -server-cert ./cert-Scheduler-ciao-allinone.pem -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify 
 ciao-cert -role controller -server-cert ./cert-Scheduler-ciao-allinone.pem -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify 
