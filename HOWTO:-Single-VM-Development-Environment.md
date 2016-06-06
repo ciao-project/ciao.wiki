@@ -68,7 +68,7 @@ sudo brctl hairpin <bridge> <port> on
 cd $GOPATH/src
 go get -v -u github.com/01org/ciao/...
 cd $GOPATH/src/github.com/01org/ciao
-go install -v --tags 'travis debug' ./...
+go install -v --tags 'debug' ./...
 ```
 - Generate single machine certs
 ```
@@ -83,7 +83,28 @@ openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout controller_key.pem -
 
 ```
 
-- Generate a CNCI VM based on these certs as usual
+- Generate a CNCI VM based on these certs as follows
+```
+cd ~/local
+$GOPATH/src/github.com/01org/ciao/networking/ciao-cnci-agent/scripts/generate_cnci_cloud_image.sh -c . -i -d clear-8260-ciao-networking.img
+qemu-img convert -f raw -O qcow2 clear-8260-ciao-networking.img clear-8260-ciao-networking.qcow
+mkdir -p /var/lib/ciao/images
+sudo cp clear-8260-ciao-networking.qcow /var/lib/ciao/images
+cd /var/lib/ciao/images
+sudo ln -sf clear-8260-ciao-networking.qcow 4e16e743-265a-4bf2-9fd1-57ada0b28904
+```
+
+- Obtain the clear cloud image for the workload
+```
+LATEST=$(curl https://download.clearlinux.org/latest)
+curl -O https://download.clearlinux.org/image/clear-${LATEST}-cloud.img.xz
+xz -T0 --decompress clear-${LATEST}-cloud.img.xz
+ln -s clear-${LATEST}-cloud.img df3768da-31f5-4ba6-82f0-127a1a705169
+```
+
+- Install latest docker image for your distribution based on the instructions from Docker
+[Installing Docker](https://docs.docker.com/engine/installation/)
+
 - Now kick off the scheduler, launcher and controller (here the compute net is the VM's virtual network subnet, 192.168.12.0/24). 
 
 ```
