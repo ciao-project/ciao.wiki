@@ -78,6 +78,9 @@ ciao-cert -role cnciagent -server-cert ./cert-Scheduler-ciao-allinone.pem -email
 ciao-cert -role controller -server-cert ./cert-Scheduler-ciao-allinone.pem -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify 
 
 ciao-cert -role agent,netagent -server-cert ./cert-Scheduler-ciao-allinone.pem -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify
+
+openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout controller_key.pem -out controller_cert.pem
+
 ```
 
 - Generate a CNCI VM based on these certs as usual
