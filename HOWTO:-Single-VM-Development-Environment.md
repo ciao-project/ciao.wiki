@@ -63,13 +63,45 @@ sudo brctl hairpin <bridge> <port> on
 
     Note: If you shut down your machine or VM (redo this), as virt-manager will not persist this.
 
-- In the VM build ciao from sources 
+- Install latest docker for your distribution based on the instructions from Docker
+[Installing Docker](https://docs.docker.com/engine/installation/)
+
+- In the VM download ciao from sources 
 ```
 cd $GOPATH/src
 go get -v -u github.com/01org/ciao/...
 cd $GOPATH/src/github.com/01org/ciao
 go install -v --tags 'debug' ./...
 ```
+
+- You can now quickly verify that all aspects of Ciao including
+   - VM Launch
+   - Container Launch
+   - Networking 
+ are working by following the subsequent steps.
+
+
+***
+
+The steps below can also be performed in a fully automated manner by using 
+the developer CI test script
+
+```
+cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
+./setup.sh
+```
+
+The output of the scripts will show
+- Instances created
+- Network traffic between containers
+- ssh reach ability into VMs
+
+***
+
+Alternately the steps can be performed manually
+
+
+
 - Generate single machine certs
 ```
 cd ~
@@ -102,8 +134,6 @@ xz -T0 --decompress clear-${LATEST}-cloud.img.xz
 ln -s clear-${LATEST}-cloud.img df3768da-31f5-4ba6-82f0-127a1a705169
 ```
 
-- Install latest docker image for your distribution based on the instructions from Docker
-[Installing Docker](https://docs.docker.com/engine/installation/)
 
 - Now kick off the scheduler, launcher and controller (here the compute net is the VM's virtual network subnet, 192.168.12.0/24). 
 
@@ -138,3 +168,5 @@ export CIAO_USERNAME=admin
 export CIAO_PASSWORD=giveciaoatry
 export CIAO_IDENTITY=http://127.0.0.1:44822
 ```
+
+- Instances can now be launched using the ciao-cli
