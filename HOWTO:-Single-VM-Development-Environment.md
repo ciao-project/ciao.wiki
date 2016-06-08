@@ -66,7 +66,11 @@ sudo brctl hairpin <bridge> <port> on
 - Install latest docker for your distribution based on the instructions from Docker
 [Installing Docker](https://docs.docker.com/engine/installation/)
 
-- In the VM download ciao from sources 
+- Install the following packages which are required
+     - xorriso
+     - qemu-img
+
+- In the VM download ciao sources 
 ```
 cd $GOPATH/src
 go get -v -u github.com/01org/ciao/...
