@@ -69,6 +69,7 @@ sudo brctl hairpin <bridge> <port> on
 - Install the following packages which are required
      - xorriso
      - qemu-img
+     - qemu
 
 - In the VM download ciao sources 
 ```
