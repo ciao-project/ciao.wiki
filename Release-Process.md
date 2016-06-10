@@ -43,3 +43,5 @@ In order for a pull request to be merged, all the status checks must pass.  In a
 4. Does the pull request require any documentation changes either for architecture or usage?
 5. Any new functionality must have a unit test. Test coverage must not be lowered by the pull request.
 6. Make sure any new files have an appropriate copyright notice.
+7. If the PR is not rebased against master, force a Travis CI rebuild.  This will ensure that the PR still builds
+against the latest version of master.
