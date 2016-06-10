@@ -36,7 +36,7 @@ While the ciao configuration data is centrally stored and handled by the schedul
 
 The configuration data is propagated through 2 SSNTP frames:
 
-1. The `CONNECTED` status frame that is generated and sent by the scheduler upon successful client connection. The `CONNECTED` payload is [marshalled YAML](https://github.com/01org/ciao/blob/master/payloads/configure.go) that represents the configuration data.
+1. The `CONNECTED` status frame that is generated and sent by the scheduler upon successful client connection. The `CONNECTED` payload is [marshalled YAML](https://github.com/01org/ciao/blob/master/payloads/configure.go) that represents the configuration data. After succesfully connecting to the scheduler, SSNTP clients will then call the `ssntp.Client.ClusterConfiguration()` API in order to fetch the actual configuration payload, parse it and initialize themselves.
 2. The `CONFIGURE` command frame carries the same payload as the `CONNECTED` frame. It can be generated and sent by 2 components:
    * The controller when it wants to announce a cluster configuration change.
    * The scheduler receives the `CONFIGURE` payload from the controller for a cluster configuration change. After validating and storing those changes, it will also generate `CONFIGURE` frames to be sent to all its connected clients.
