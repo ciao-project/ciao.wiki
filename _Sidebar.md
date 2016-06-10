@@ -9,3 +9,4 @@
 
 **Architecture**
 * [[Storage]]
+* [[Configuration]]
