@@ -18,7 +18,7 @@ In order to configure a ciao cluster, one only needs to provision the configurat
 
 The `ciao-scheduler` is the only component in a ciao cluster that interacts with the configuration
 back-end, by calling into the configuration package [API](https://godoc.org/github.com/01org/ciao/configuration). As a consequence it needs to be given a configuration backend URI through its
-`-configuration-uri` command line option. The default value for it is `file:///etc/ciao/configuration.yaml`
+`-configuration-uri` command line option. The default value is `file:///etc/ciao/configuration.yaml`.
 
 The scheduler is responsible for 2 configuration tasks:
 
