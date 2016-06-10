@@ -26,6 +26,7 @@ The scheduler is responsible for 2 configuration tasks:
    * SSNTP clients that depends on cluster specific configuration data should initialize themselves **after** successfully connecting to the scheduler.
    * The scheduler initially fetches the configuration data by calling `configuration.ExtractBlob()` and then adds it to all `CONNECTED` SSNTP frames it sends to successfully connected clients.
 2. Accepting, validating and storing configuration changes from the `ciao-controller`
+   * A cluster privileged operator may need to reconfigure the ciao cluster and should be able to update the configuration data.
    * The controller sends configuration updates through the `CONFIGURE` SSNTP command.
    * Invalid configuration data updates will not be propagated.
    * Valid configuration data updates will be stored by the configuration package in the configuration storage, and then propagated to all the scheduler clients.
