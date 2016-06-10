@@ -13,8 +13,11 @@ A clear VM running running on a NATed Virtual network with its own DHCP server.
 * 4GB of RAM (for now)
 * 32GB of Disk Space
 * NATed Virtual Network with the bridge port attached to the VM setup in hairpin mode
+* VT-x and other Host CPU capabilities present on the host CPU must exposed to the VM
 
 This [NATed Virtual Network](http://libvirt.org/formatnetwork.html#examplesNAT) network configuration is available by default using virt-manager or virsh on most linux distributions.
+
+
 
 ### Requirements on the VM
 1. Controller: 	Running directly in the VM
@@ -55,6 +58,15 @@ As you can see below the CNCI VM's will end up on the NATed network. The Tenant 
 ## Setup
 
 - Create a VM with hostname **ciao-allinone** running on a NATed setup (virtual network 192.168.12.0/24)
+- Ensure that VT-x and all other host CPU capabilities are exposed to the VM
+`virsh edit <vmname>`
+
+Set the CPU mode to
+```
+<cpu mode='host-passthrough'>
+</cpu>
+```
+
 - From the host enable hairpin mode for the port on which your VM attaches to the linux bridge
 ```
 sudo brctl show
