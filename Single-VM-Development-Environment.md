@@ -83,6 +83,8 @@ sudo brctl hairpin <bridge> <port> on
      - qemu-img
      - kvm
 
+- Setup passwordless sudo for the user
+
 - In the VM download ciao sources 
 ```
 cd $GOPATH/src
