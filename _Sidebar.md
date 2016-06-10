@@ -11,3 +11,7 @@
 **Architecture**
 * [[Storage]]
 * [[Configuration]]
+
+**Usage**
+* [[Configuration]]
+* [Getting Started](https://clearlinux.org/documentation/ciao-cluster-setup.html)
