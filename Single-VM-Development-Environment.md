@@ -1,8 +1,8 @@
 # Ciao VM Based Development and Test Environment
 
-This page documents the setup that is ideal for developers that desire the ability build Ciao from sources, make changes and perform quick end to functional testing without requiring multiple machine VM's or the need to create a custom networking environment.
+Developing cluster software is complicated if you have to actually run a whole cluster on a set of physical machines.  This begs for an development environment that is totally virtual.  This page documents a way to set up an entire Ciao cluster inside a single virtual machine.  This cluster-in-an-appliance mode is ideal for developers that desire the ability build Ciao from sources, make changes and perform quick end to functional testing without requiring multiple machine VM's or the need to create a custom networking environment or maintaining a bevy of physical machines and a physical network.
 
-In this case the ciao is configured in a special all in one mode where a node has dual role (i.e launcher can be a Network Node and a Compute Node at the same time)
+In this case Ciao is configured in a special all in one development mode where a node has dual role (i.e launcher can be a Network Node and a Compute Node at the same time)
 
 # High Level Overview
 
