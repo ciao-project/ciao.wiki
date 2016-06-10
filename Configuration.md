@@ -10,7 +10,23 @@ The ciao configuration architecture design goals is two-fold:
  1. Minimization: The complete configuration data set should be as small as possible.
  2. Centralization: The configuration data should be provisioned in one single entity, on one single physical machine.
 
-#Overview
+#Architecture Overview
+Ciao's cluster configuration is stored and fetched from a cluster specific storage back-end, to which
+the [ciao configuration package](https://github.com/01org/ciao/tree/master/configuration) interacts with.
+Supported back-ends are plain local file, `etcd[WIP]` and `ZooKeeper[WIP]`.
+The `ciao-scheduler` is the only component in a ciao cluster that interacts with the configuration
+back-end, by calling into the configuration package [API](https://godoc.org/github.com/01org/ciao/configuration). As a consequence it needs to be given a configuration backend URI through its
+`-configuration-uri` command line option. The default value for it is `file:///etc/ciao/configuration.yaml`
+
+The scheduler is responsible for 2 configuration tasks:
+
+1. Propagating the configuration data to all its clients (Launchers, controllers, CNCI) for them to configure themselves upon reception of this piece of data. SSNTP clients that depends on cluster specific configuration data should wait for the scheduler to send it to them before initializing.
+2. Accepting, validating and storing configuration changes from the `ciao-controller`
+   * The controller sends configuration updates through the `CONFIGURE` SSNTP command.
+   * Invalid configuration data updates will not be propagated.
+   * Valid configuration data updates will be stored by the configuration package in the configuration storage, and then propagated to all the scheduler clients.
+
+##Configuration data propagation
 
 #Configuration Data
 
