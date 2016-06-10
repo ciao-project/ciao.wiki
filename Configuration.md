@@ -20,7 +20,9 @@ back-end, by calling into the configuration package [API](https://godoc.org/gith
 
 The scheduler is responsible for 2 configuration tasks:
 
-1. Propagating the configuration data to all its clients (Launchers, controllers, CNCI) for them to configure themselves upon reception of this piece of data. SSNTP clients that depends on cluster specific configuration data should wait for the scheduler to send it to them before initializing.
+1. Propagating the configuration data to all its clients (Launchers, controllers, CNCI) for them to configure themselves upon reception of this piece of data.
+   * SSNTP clients that depends on cluster specific configuration data should wait for the scheduler to send it to them before initializing.
+   * The scheduler initially fetches the configuration data by calling `configuration.ExtractBlob()` and then adds it to all `CONNECTED` SSNTP frames it sends to successfully connected clients.
 2. Accepting, validating and storing configuration changes from the `ciao-controller`
    * The controller sends configuration updates through the `CONFIGURE` SSNTP command.
    * Invalid configuration data updates will not be propagated.
