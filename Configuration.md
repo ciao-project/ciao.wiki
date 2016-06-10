@@ -7,8 +7,8 @@ Ciao aims for being as simple to deploy and setup as possible and leverages its 
 
 #Design Goals
 The ciao configuration architecture design goals is two-fold:
-1. Minimization: The complete configuration data set should be as small as possible.
-2. Centralization: The configuration data should be provisioned in one single entity, on one single physical machine.
+ 1. Minimization: The complete configuration data set should be as small as possible.
+ 2. Centralization: The configuration data should be provisioned in one single entity, on one single physical machine.
 
 #Overview
 
