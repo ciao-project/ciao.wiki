@@ -35,6 +35,7 @@ The scheduler is responsible for 2 configuration tasks:
 While the ciao configuration data is centrally stored and handled by the scheduler, it needs to be propagated to all ciao components as they do not have access to any piece of configuration information or data.
 
 The configuration data is propagated through 2 SSNTP frames:
+
 1. The `CONNECTED` status frame that is generated and sent by the scheduler upon successful client connection. The `CONNECTED` payload is [marshalled YAML](https://github.com/01org/ciao/blob/master/payloads/configure.go) that represents the configuration data.
 2. The `CONFIGURE` command frame carries the same payload as the `CONNECTED` frame. It can be generated and sent by 2 components:
    * The controller when it wants to announce a cluster configuration change.
