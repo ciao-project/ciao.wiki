@@ -67,8 +67,14 @@ configure:
     type: string [The identity service type, e.g. keystone]
     url: string [The identity service URL]
 ```
+All ciao clients will receive the complete YAML payload either through the `CONNECTED` or the `CONFIGURE` SSNTP frames. If they need it to configure or re-configure themselves they will have to call into the `ssntp.Client.ClusteConfiguration()` API to fetch a [configuration Golang structure](https://github.com/01org/ciao/blob/master/payloads/configure.go). This call will always give them the last received configuration data.
 
 ##Launcher configuration
 ##Controller configuration
 
 #Storage Backends
+##Local filesystem
+##etcd
+Work in progress - TBD
+##ZooKeeper
+Work in progress - TBD
