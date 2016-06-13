@@ -59,7 +59,10 @@ As you can see below the CNCI VM's will end up on the NATed network. The Tenant 
 
 - Create a VM with hostname **ciao-allinone** running on a NATed setup (virtual network 192.168.12.0/24)
 - Ensure that VT-x and all other host CPU capabilities are exposed to the VM
-`virsh edit <vmname>`
+```
+virsh list --all
+virsh edit <vmname>
+```
 
 Set the CPU mode to
 ```
@@ -75,13 +78,19 @@ sudo brctl hairpin <bridge> <port> on
 
     Note: If you shut down your machine or VM (redo this), as virt-manager will not persist this.
 
+- Install the latest release of go for your distribution
+[Installing Go](https://golang.org/doc/install)
+
 - Install latest docker for your distribution based on the instructions from Docker
 [Installing Docker](https://docs.docker.com/engine/installation/)
 
 - Install the following packages which are required
-     - xorriso
-     - qemu-img
-     - kvm
+    1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
+    2. xorriso, to create ISO images for cloudinit
+    3. fuser, part of most distro's psmisc package
+    4. gcc, required to build some of the ciao dependencies
+
+
 
 - Setup passwordless sudo for the user
 
