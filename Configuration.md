@@ -106,6 +106,32 @@ Currently supported configuration storage backends are:
 * ZooKeeper [WIP]
 
 ##Local file
+The currently supported [local file storage back-end driver](https://github.com/01org/ciao/blob/master/configuration/file.go) stores and fetches a YAML local file that contains the configuration data. The default URI for this file is `file:///etc/ciao/configuration.yaml`.
+
+```
+ciao@ciao-cluster ~ $ cat /etc/ciao/configuration.yaml 
+configure:
+  scheduler:
+    storage_type: file
+    storage_uri: /etc/ciao/configuration.yaml
+  controller:
+    compute_ca: /etc/pki/ciao/csr_cert.pem
+    compute_cert: /etc/pki/ciao/csr_key.pem
+    identity_user: controller
+    identity_password: hello
+  launcher:
+    compute_net: [192.168.1.0/24]
+    mgmt_net: [192.168.1.0/24]
+    disk_limit: false
+    mem_limit: true
+  identity_service:
+    type: keystone
+    url: https://ciao-cluster:5000
+  image_service:
+    type: glance
+    url: https://ciao-cluster:9292
+```
+
 ##Etcd
 Work in progress - TBD
 ##ZooKeeper
