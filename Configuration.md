@@ -22,7 +22,7 @@ back-end, by calling into the configuration package [API](https://godoc.org/gith
 
 The scheduler is responsible for 2 configuration tasks:
 
-1. Propagating the configuration data to all its clients (Launchers, controllers, CNCI) for them to configure themselves as soon as they successfully connected to the scheduler.
+1. Propagating the configuration data to all its clients (Launchers, controllers, CNCI) for them to configure themselves as soon as they successfully connect to the scheduler.
    * SSNTP clients that depends on cluster specific configuration data should initialize themselves **after** successfully connecting to the scheduler.
    * The scheduler initially fetches the configuration data by calling `configuration.ExtractBlob()` and then adds it to all `CONNECTED` SSNTP frames it sends to successfully connected clients.
 2. Accepting, validating and storing configuration changes from the `ciao-controller`
@@ -42,5 +42,33 @@ The configuration data is propagated through 2 SSNTP frames:
    * The scheduler receives the `CONFIGURE` payload from the controller for a cluster configuration change. After validating and storing those changes, it will also generate `CONFIGURE` frames to be sent to all its connected clients.
 
 #Configuration Data
+The ciao [configuration data](https://github.com/01org/ciao/blob/master/payloads/configure.go) is a YAML serialized blob that holds configuration for the scheduler, controller, launcher and for several OpenStack specified services that ciao interacts with (e.g. Keystone, Glance or Cinder):
+
+```
+configure:
+  scheduler:
+    storage_type: string [file, etcd, zookeeper]
+    storage_uri: string [The storage URI path]
+  controller:
+    compute_port: int
+    compute_ca: string [The HTTPS compute endpoint CA]
+    compute_cert: string [The HTTPS compute endpoint private key]
+    identity_user: string [The identity (e.g. Keystone) user]
+    identity_password: string [The identity (e.g. Keystone) password]
+  launcher:
+    compute_net: [string, string...] [The launcher compute network sub-nets list]
+    mgmt_net: [string, string...] [The launcher management network sub-nets list]
+    disk_limit: bool
+    mem_limit: bool
+  image_service:
+    type: string [The image service type, e.g. glance]
+    url: string [The image service URL]
+  identity_service:
+    type: string [The identity service type, e.g. keystone]
+    url: string [The identity service URL]
+```
+
+##Launcher configuration
+##Controller configuration
 
 #Storage Backends
