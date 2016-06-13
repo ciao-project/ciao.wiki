@@ -70,6 +70,17 @@ configure:
 All ciao clients will receive the complete YAML payload either through the `CONNECTED` or the `CONFIGURE` SSNTP frames. If they need it to configure or re-configure themselves they will have to call into the `ssntp.Client.ClusteConfiguration()` API to fetch a [configuration Golang structure](https://github.com/01org/ciao/blob/master/payloads/configure.go). This call will always give them the last received configuration data.
 
 ##Launcher configuration
+The launcher configuration specific section:
+
+```
+ launcher:
+    compute_net: [string, string...] [The launcher compute network sub-nets list]
+    mgmt_net: [string, string...] [The launcher management network sub-nets list]
+    disk_limit: bool
+    mem_limit: bool
+```
+is used by the [launcher code](https://github.com/01org/ciao/blob/master/ciao-launcher/main.go#L397) to configure its memory and disk limit, but also to set the launcher networking up.
+
 ##Controller configuration
 
 #Storage Back-ends
