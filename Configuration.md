@@ -72,9 +72,19 @@ All ciao clients will receive the complete YAML payload either through the `CONN
 ##Launcher configuration
 ##Controller configuration
 
-#Storage Backends
-##Local filesystem
-##etcd
+#Storage Back-ends
+The [ciao configuration package](https://github.com/01org/ciao/tree/master/configuration) only implements the logic for fetching, storing, validating
+and manipulating configuration data. It does not implement configuration physical storage but
+instead relies on configuration storage backend drivers.
+
+Currently supported configuration storage backends are:
+
+* Local file: The local file storage URI should follow the `file://[absolute path to the configuration file]` scheme.
+* Etcd [WIP]
+* ZooKeeper [WIP]
+
+##Local file
+##Etcd
 Work in progress - TBD
 ##ZooKeeper
 Work in progress - TBD
