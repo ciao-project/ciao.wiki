@@ -75,7 +75,7 @@ All ciao clients will receive the complete YAML payload either through the `CONN
 #Storage Back-ends
 The [ciao configuration package](https://github.com/01org/ciao/tree/master/configuration) only implements the logic for fetching, storing, validating
 and manipulating configuration data. It does not implement configuration physical storage but
-instead relies on configuration storage backend drivers.
+instead relies on configuration [storage back-end drivers](https://github.com/01org/ciao/tree/master/configuration/driver.go).
 
 Currently supported configuration storage backends are:
 
