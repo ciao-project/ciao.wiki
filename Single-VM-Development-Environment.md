@@ -10,7 +10,7 @@ In this case Ciao is configured in a special all in one development mode where a
 A clear VM running running on a NATed Virtual network with its own DHCP server. 
 
 ### Requirements on the VM
-* 4GB of RAM (for now)
+* 2GB of RAM (for now)
 * 32GB of Disk Space
 * NATed Virtual Network with the bridge port attached to the VM setup in hairpin mode
 * VT-x and other Host CPU capabilities present on the host CPU must exposed to the VM
