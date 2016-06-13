@@ -79,9 +79,20 @@ The launcher configuration specific section:
     disk_limit: bool
     mem_limit: bool
 ```
-is used by the [launcher code](https://github.com/01org/ciao/blob/master/ciao-launcher/main.go#L397) to configure its memory and disk limit, but also to set the launcher networking up.
+is used by the [ciao-launcher code](https://github.com/01org/ciao/blob/master/ciao-launcher/main.go#L397) to configure its memory and disk limit, but also to set the launcher networking up.
 
 ##Controller configuration
+The controller specific section:
+
+```
+controller:
+    compute_port: int
+    compute_ca: string [The HTTPS compute endpoint CA]
+    compute_cert: string [The HTTPS compute endpoint private key]
+    identity_user: string [The identity (e.g. Keystone) user]
+    identity_password: string [The identity (e.g. Keystone) password]
+```
+is used by the [ciao-controller code](https://github.com/01org/ciao/blob/master/ciao-controller/main.go#L107) to start the [compute HTTPS endpoints](https://github.com/01org/ciao/blob/master/ciao-controller/compute.go) but also to interact with an [Openstack identity service](https://github.com/01org/ciao/blob/master/ciao-controller/identity.go).
 
 #Storage Back-ends
 The [ciao configuration package](https://github.com/01org/ciao/tree/master/configuration) only implements the logic for fetching, storing, validating
