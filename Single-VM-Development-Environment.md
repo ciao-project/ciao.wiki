@@ -106,7 +106,8 @@ go install -v --tags 'debug' ./...
    - VM Launch
    - Container Launch
    - Networking 
- are working by following the subsequent steps.
+
+   This verification can be done using the script described below or by following the step by step instructions.
 
 
 ***
