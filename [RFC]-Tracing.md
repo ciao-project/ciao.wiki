@@ -135,6 +135,11 @@ On those 2 examples we would like to express the following facts:
 
 In order to do that, a trace context needs to be propagated across the SSNTP network and optionally across API calls. This context can be passed to the tracing APIs when creating new spans so that those new spans can be linked to the previous others belonging to the same context.
 
+In practice, this trace context is a `trace.TraceContext` pointer that component implementations can decide to propagate by adding it as an additional parameter to their internal APIs.
+
+SSNTP internally propagates trace contexts by carrying it through its frame structure.
+SSNTP receivers can fetch the SSNTP tracing context by calling `ssntp.Frame.TraceContext()` on the SSNTP frames they receive.
+
 ### APIs
 
 #### Ciao tracing Go library API
@@ -142,10 +147,11 @@ In order to do that, a trace context needs to be propagated across the SSNTP net
 To be used by ciao components and libraries:
 
 * `package trace`
-* `type Tracer struct {}`
-* `type TraceContext struct {}`
-* `func NewTracer(ssntpUUID string) (*Tracer, *TraceContext, error)`
-* `func (tracer *Tracer) Trace(context *TraceContext, format string, args ...interface{}) (*TraceContext)`
+* `type Tracer struct {}`: This is the tracer structure. Internally it maps to a tracing thread listening for traces creations by the local component
+* `type TraceContext struct {}`: This is the trace context to propagate at will.
+* `func NewTracer(ssntpUUID string) (*Tracer, *TraceContext, error)`: This will create the tracer thread.
+* `func (tracer *Tracer) Trace(context *TraceContext, format string, args ...interface{}) (*TraceContext)`: This is for components to call when they wish to create a ciao trace. Components willing to propagate tracing context should use the returne `TraceContext` pointer.
+* `func (tracer *Tracer) GlogTrace(context *TraceContext, format string, args ...interface{}) (*TraceContext)`: Same as `Trace` but combined with a `glog` logger to also log locally.
 
 #### Ciao tracing HTTPS endpoints
 [TBD]
