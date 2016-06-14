@@ -122,16 +122,18 @@ Some examples:
   * **span #12**: A _SSNTP START received_ one
   * **span #23**: A _docker error_ one as some container it was trying to start failed to find its image
 2. On the controller node, ciao-scheduler creates 3 spans:
-  *  **span #16**: A _SSNTP START received_ one as the controller sent him a request for starting an instance
+  *  **span #16**: A _SSNTP START received_ one as the controller sent a request for starting an instance
   *  **span #19**: A _SSNTP START queued_ one as the START frame can not be dispatched immediatly
   *  **span #57**: A _SSNTP START sent_ one when the same START frame is dequeued and sent to an available compute node
 
 In both cases those spans would be time stamped and after being received and stored by the collectors, one would be able to look at the span time line, see how they were created one after another. But only a manual inspection of the spans may show that they actually relate to each other, e.g. that the docker error span #12 is caused by the START frame received a few milliseconds before, traced through span #23, on example #1.
 
-On those 2 examples we would like to express the fact that:
+On those 2 examples we would like to express the following facts:
 
 1. span #23 is caused by span #12
 2. span #57 is caused by span #19 which itself is caused by span #16
+
+In order to do that, a trace context needs to be propagated across the SSNTP network and optionally across API calls. This context can be passed to the tracing APIs when creating new spans so that those new spans can be linked to the previous others belonging to the same context.
 
 ### APIs
 
@@ -140,8 +142,10 @@ On those 2 examples we would like to express the fact that:
 To be used by ciao components and libraries:
 
 * `package trace`
-* `func NewTracer(ssntpUUID string) (*trace.Tracer, error)`
-* `func (tracer *Tracer) Trace(parentSpan string, format string, args ...interface{})`
+* `type Tracer struct {}`
+* `type TraceContext struct {}`
+* `func NewTracer(ssntpUUID string) (*Tracer, *TraceContext, error)`
+* `func (tracer *Tracer) Trace(context *TraceContext, format string, args ...interface{}) (*TraceContext)`
 
 #### Ciao tracing HTTPS endpoints
 [TBD]
