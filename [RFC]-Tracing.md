@@ -126,7 +126,7 @@ Some examples:
   *  **span #19**: A _SSNTP START queued_ one as the START frame can not be dispatched immediatly
   *  **span #57**: A _SSNTP START sent_ one when the same START frame is dequeued and sent to an available compute node
 
-In both cases those spans would be time stamped and after being received and stored by the collectors, one would be able to look at the span time line, see how they were created one after another. But only a manual inspection of the spans may show that they actually relate to each other, e.g. that the docker error span #12 is caused by the START frame received a few milliseconds before, traced through span #23, on example #1.
+In both cases those spans would be time stamped and after being received and stored by the collectors, one would be able to look at the span time line and see how they were created one after another. But only a manual inspection of the spans may show that they actually relate to each other, e.g. that the docker error span #12 is caused by the START frame received a few milliseconds before, traced through span #23, on example #1.
 
 On those 2 examples we would like to express the following facts:
 
