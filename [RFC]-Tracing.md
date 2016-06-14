@@ -133,6 +133,10 @@ On those 2 examples we would like to express the following facts:
 1. span #23 is caused by span #12
 2. span #57 is caused by span #19 which itself is caused by span #16
 
+Below is a comparison between how a span time line for example #2 would look like when not propagating tracing contexts as opposed to when context is propagated:
+
+![Trace context propagation](https://raw.githubusercontent.com/sameo/images/master/Tracing%20Context%20Example.png)
+
 In order to do that, a trace context needs to be propagated across the SSNTP network and optionally across API calls. This context can be passed to the tracing APIs when creating new spans so that those new spans can be linked to the previous others belonging to the same context.
 
 In practice, this trace context is a `trace.TraceContext` pointer that component implementations can decide to propagate by adding it as an additional parameter to their internal APIs.
