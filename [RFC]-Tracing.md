@@ -117,10 +117,21 @@ components are not impacted by tracing except for pushing their own traces to th
 ### Context propagation
 Being able to link spans through a causal relationship allows visualization tools to show not only a time based cluster log, but also a view of how traces relate to each others.
 Some examples:
-1) On a launcher node, ciao-launcher creates 2 spans:
-  * A SSNTP START frame received one
-  * A docker error one as a container it was trying to start failed to find its image
-2) On the 
+
+1. On a launcher node, ciao-launcher creates 2 spans:
+  * **span #12**: A _SSNTP START received_ one
+  * **span #23**: A _docker error_ one as some container it was trying to start failed to find its image
+2. On the controller node, ciao-scheduler creates 3 spans:
+  *  **span #16**: A _SSNTP START received_ one as the controller sent him a request for starting an instance
+  *  **span #19**: A _SSNTP START queued_ one as the START frame can not be dispatched immediatly
+  *  **span #57**: A _SSNTP START sent_ one when the same START frame is dequeued and sent to an available compute node
+
+In both cases those spans would be time stamped and after being received and stored by the collectors, one would be able to look at the span time line, see how they were created one after another. But only a manual inspection of the spans may show that they actually relate to each other, e.g. that the docker error span #12 is caused by the START frame received a few milliseconds before, traced through span #23, on example #1.
+
+On those 2 examples we would like to express the fact that:
+
+1. span #23 is caused by span #12
+2. span #57 is caused by span #19 which itself is caused by span #16
 
 ### APIs
 
