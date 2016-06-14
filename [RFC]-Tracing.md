@@ -115,6 +115,12 @@ process all those traces. In a out-of-band tracing architecture both the control
 components are not impacted by tracing except for pushing their own traces to their tracers.
 
 ### Context propagation
+Being able to link spans through a causal relationship allows visualization tools to show not only a time based cluster log, but also a view of how traces relate to each others.
+Some examples:
+1) On a launcher node, ciao-launcher creates 2 spans:
+  * A SSNTP START frame received one
+  * A docker error one as a container it was trying to start failed to find its image
+2) On the 
 
 ### APIs
 
