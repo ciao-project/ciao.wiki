@@ -109,12 +109,14 @@ This is a bit clunky at the moment.  Here's what you need to do.
 
 Again this is a little clunky right now.  We'll add a special command for doing this but right now.
 
-1. Update the version in the repos map in ciao-vendor.go.
-2. cd $GOPATH/src/github.com/01org/ciao
-3. Delete the existing repo under the vendor directory.  So if we were going to update github.com/docker/distribution we'd do rm -rf vendor/github.com/docker/distribution
-4. go run ciao-vendor/ciao-vendor.go vendor
-5. go run ciao-vendor/ciao-vendor.go check
-6. Commit the changes to ciao-vendor.go and the vendor directory
+1. Check to see whether the dependency is already synced in your local $GOPATH.  If it is, ensure that
+you have made no local modifications to this dependency.
+2. Update the version in the repos map in ciao-vendor.go.
+3. cd $GOPATH/src/github.com/01org/ciao
+4. Delete the existing repo under the vendor directory.  So if we were going to update github.com/docker/distribution we'd do rm -rf vendor/github.com/docker/distribution
+5. go run ciao-vendor/ciao-vendor.go vendor
+6. go run ciao-vendor/ciao-vendor.go check
+7. Commit the changes to ciao-vendor.go and the vendor directory
 
 ## How do I figure out who is using a given package?
 
@@ -135,3 +137,38 @@ github.com/01org/ciao/vendor/github.com/docker/go-connections/tlsconfig
 The packages that are outputted by this command use github.com/01org/ciao/vendor/github.com/Sirupsen/logrus either directly or indirectly.
 
 To see only the packages that are directly dependant on the specified package, use the -d switch.
+
+## How do I figure out which vendored dependencies are out of date?
+
+Run
+
+go run ciao-vendor/ciao-vendor.go updates
+
+This should print a table indicating which vendored dependencies trail master, e.g.
+
+```
+Package					Status				
+github.com/Sirupsen/logrus		46 commits behind HEAD		
+github.com/boltdb/bolt			16 commits behind HEAD		
+github.com/coreos/go-iptables		Up to date			
+github.com/docker/distribution		166 commits behind HEAD		
+github.com/docker/docker		3611 commits behind HEAD	
+github.com/docker/engine-api		190 commits behind HEAD		
+github.com/docker/go-connections	4 commits behind HEAD		
+github.com/docker/go-units		13 commits behind HEAD		
+github.com/docker/libnetwork		174 commits behind HEAD		
+github.com/golang/glog			Up to date			
+github.com/gorilla/context		4 commits behind HEAD		
+github.com/gorilla/mux			13 commits behind HEAD		
+github.com/mattn/go-sqlite3		7 commits behind HEAD		
+github.com/mitchellh/mapstructure	Up to date			
+github.com/opencontainers/runc		233 commits behind HEAD		
+github.com/rackspace/gophercloud	11 commits behind HEAD		
+github.com/tylerb/graceful		13 commits behind HEAD		
+github.com/vishvananda/netlink		3 commits behind HEAD		
+github.com/vishvananda/netns		Up to date			
+golang.org/x/net			78 commits behind HEAD		
+gopkg.in/yaml.v2			Up to date		
+```
+
+Note this command can take some time to execute as it needs to first update the dependencies in your $GOPATH.  Some of the dependencies, like docker, can take a long time to sync.
