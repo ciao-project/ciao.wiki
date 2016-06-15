@@ -152,9 +152,9 @@ github.com/Sirupsen/logrus		46 commits behind HEAD
 github.com/boltdb/bolt			16 commits behind HEAD		
 github.com/coreos/go-iptables		Up to date			
 github.com/docker/distribution		166 commits behind HEAD		
-github.com/docker/docker		3611 commits behind HEAD	
+github.com/docker/docker			3611 commits behind HEAD	
 github.com/docker/engine-api		190 commits behind HEAD		
-github.com/docker/go-connections	4 commits behind HEAD		
+github.com/docker/go-connections		4 commits behind HEAD		
 github.com/docker/go-units		13 commits behind HEAD		
 github.com/docker/libnetwork		174 commits behind HEAD		
 github.com/golang/glog			Up to date			
@@ -163,12 +163,12 @@ github.com/gorilla/mux			13 commits behind HEAD
 github.com/mattn/go-sqlite3		7 commits behind HEAD		
 github.com/mitchellh/mapstructure	Up to date			
 github.com/opencontainers/runc		233 commits behind HEAD		
-github.com/rackspace/gophercloud	11 commits behind HEAD		
+github.com/rackspace/gophercloud		11 commits behind HEAD		
 github.com/tylerb/graceful		13 commits behind HEAD		
 github.com/vishvananda/netlink		3 commits behind HEAD		
 github.com/vishvananda/netns		Up to date			
-golang.org/x/net			78 commits behind HEAD		
-gopkg.in/yaml.v2			Up to date		
+golang.org/x/net				78 commits behind HEAD		
+gopkg.in/yaml.v2				Up to date		
 ```
 
 Note this command can take some time to execute as it needs to first update the dependencies in your $GOPATH.  Some of the dependencies, like docker, can take a long time to sync.
