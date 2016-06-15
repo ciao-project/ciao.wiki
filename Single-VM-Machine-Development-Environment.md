@@ -1,4 +1,4 @@
-# Ciao VM Based Development and Test Environment
+# Ciao VM/Machine Based Development and Test Environment
 
 Developing cluster software is complicated if you have to actually run a whole cluster on a set of physical machines.  This begs for an development environment that is totally virtual.  This page documents a way to set up an entire Ciao cluster inside a single virtual machine.  This cluster-in-an-appliance mode is ideal for developers that desire the ability build Ciao from sources, make changes and perform quick end to functional testing without requiring multiple machine VM's or the need to create a custom networking environment or maintaining a bevy of physical machines and a physical network.
 
@@ -6,33 +6,37 @@ In this case Ciao is configured in a special all in one development mode where a
 
 # High Level Overview
 
-## Host Node (VM)
-A clear VM running running on a NATed Virtual network with its own DHCP server. 
+## Test Appliance
+- A VM running running on a NATed Virtual network with its own DHCP server (recommended)
+OR
+- A physical machine.
 
-### Requirements on the VM
+This setup can also be run on a single physical machine if desired. However this is not recommended as the ciao virtual cluster will send out DHCP requests (on behalf of the CNCIs) to the DHCP server  that services the physical network. However if that is not an issue (or you are running your own DHCP server), then the physical machine will give higher performance.
+
+### Requirements on the Appliance
 * 1.5 GB of RAM (for now)
 * 32GB of Disk Space
-* NATed Virtual Network with the bridge port attached to the VM setup in hairpin mode
-* VT-x and other Host CPU capabilities present on the host CPU must exposed to the VM
+* VT-x and other Host CPU capabilities present on the host CPU (and exposed to the VM)
+  * VM scenario: NATed Virtual Network  
+  * Physical machine scenario: on a physical network with a DHCP server capable of serving multiple IPs on the same network port
 
 This [NATed Virtual Network](http://libvirt.org/formatnetwork.html#examplesNAT) network configuration is available by default using virt-manager or virsh on most linux distributions.
 
 
+### Components running on the Appliance
+1. Controller 	
+2. Scheduler 	
+3. Compute+Network Node Agent (i.e. CN + NN Launcher)
+4. Workloads (Containers and VMs)
+5. WebUI
+6. Mock Openstack Services
 
-### Requirements on the VM
-1. Controller: 	Running directly in the VM
-2. Scheduler: 	Running directly in the VM
-3. Compute+Network Node (i.e. CN + NN Launcher): 	Running directly on the host
-4. Workloads: 	Running directly in the VM
-5. WebUI:	 Running directly in the VM
-6. Mock Openstack Services: Running directly in the VM
+So the Appliance is also the CN, NN, Controller, WebUI and Scheduler (and hosts other openstack services)
 
-So the VM is also the CN, NN, Controller, WebUI and Scheduler (and hosts other openstack services)
-
-## Setup
+## Overview
 When the system is functioning the overall setup manifests as follows
 
-As you can see below the CNCI VM's will end up on the NATed network. The Tenant VM's are invisible to host network or the NATed network The Bridge on which the NATed network is created should support [hairpin mode](http://man7.org/linux/man-pages/man8/bridge.8.html) and be configured as such.
+As you can see below the CNCI VM's will end up on the same network as the appliance. The Tenant VM's are invisible to the network. 
 
 ```
 
@@ -70,7 +74,52 @@ Set the CPU mode to
 </cpu>
 ```
 
-- From the host enable hairpin mode for the port on which your VM attaches to the linux bridge
+### Setup Networking 
+
+Enable host to CNCI communication.
+This can be done using two methods
+
+    1. hairpin mode OR
+    2. macvlan (recommended)
+
+In the case of a VM appliance if bridge on which the NATed network resides supports [hairpin mode]  (http://man7.org/linux/man-pages/man8/bridge.8.html) the hairpin mode can be used. 
+
+In the case of a physical appliance if the switch on which the machine connects to the network supports hairpin mode (very rare) the hair pin mode can be used.
+
+#### Macvlan mode
+
+This mode requires some re-configuration of the appliance to move the primary network interface to a macvlan interface to ensure that the CNCI's and the appliance can talk to each other without the traffic exiting the appliance. 
+
+This can be achieved for example on ubuntu 14.04 by setting up your /etc/network/interfaces as follows and rebooting the system. 
+
+Note: Please verify that you have network connectivity and the macvlan interface has an IP. 
+
+```
+# This file describes the network interfaces available on your system
+# and how to activate them. For more information, see interfaces(5).
+
+# The loopback network interface
+auto lo
+iface lo inet loopback
+
+# The primary network interface on which the maclan resides
+auto eth0
+iface eth0 inet static
+        address 0.0.0.0
+        netmask 0.0.0.0
+
+#Use the macvlan interface to connect to the network
+auto macvlan0
+iface macvlan0 inet dhcp
+        pre-up ip link add link eth0 name macvlan0 type macvlan mode bridge
+```
+
+
+#### Hairpin mode
+
+Enable hairpin mode on the network port on which your VM connects to the bridge
+
+From the host enable hairpin mode for the port on which your VM attaches to the linux bridge
 ```
 sudo brctl show
 sudo brctl hairpin <bridge> <port> on
@@ -78,29 +127,41 @@ sudo brctl hairpin <bridge> <port> on
 
     Note: If you shut down your machine or VM (redo this), as virt-manager will not persist this.
 
-- Install the latest release of go for your distribution
+### Install Go
+Install the latest release of go for your distribution
 [Installing Go](https://golang.org/doc/install)
 
-- Install latest docker for your distribution based on the instructions from Docker
+### Install Docker
+Install latest docker for your distribution based on the instructions from Docker
 [Installing Docker](https://docs.docker.com/engine/installation/)
 
-- Install the following packages which are required
+
+### Install ciao dependencies
+
+Install the following packages which are required
     1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
     2. xorriso, to create ISO images for cloudinit
     3. fuser, part of most distro's psmisc package
     4. gcc, required to build some of the ciao dependencies
 
 
+### Setup password less sudo
 
-- Setup passwordless sudo for the user
+Setup passwordless sudo for the user
 
-- In the VM download ciao sources 
+### Download and build the sources
+
+Download ciao sources 
 ```
 cd $GOPATH/src
 go get -v -u github.com/01org/ciao/...
 cd $GOPATH/src/github.com/01org/ciao
 go install -v --tags 'debug' ./...
 ```
+
+You should see no errors.
+
+### Verify the ciao is fully functional 
 
 - You can now quickly verify that all aspects of Ciao including
    - VM Launch
@@ -110,7 +171,7 @@ go install -v --tags 'debug' ./...
    This verification can be done using the script described below or by following the step by step instructions.
 
 
-***
+#### Automated Verification
 
 The steps below can also be performed in a fully automated manner by using 
 the developer CI test script
@@ -125,11 +186,9 @@ The output of the scripts will show
 - Network traffic between containers
 - ssh reach ability into VMs
 
-***
+#### Manual Verification
 
 Alternately the steps can be performed manually
-
-
 
 - Generate single machine certs
 ```
