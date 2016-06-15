@@ -185,6 +185,7 @@ The output of the scripts will show
 - Instances created
 - Network traffic between containers
 - ssh reach ability into VMs
+- network connectivity between containers
 
 #### Manual Verification
 
