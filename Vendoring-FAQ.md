@@ -163,7 +163,7 @@ github.com/gorilla/mux                  13 commits behind HEAD
 github.com/mattn/go-sqlite3             7 commits behind HEAD		
 github.com/mitchellh/mapstructure       Up to date			
 github.com/opencontainers/runc          233 commits behind HEAD		
-github.com/rackspace/gophercloud	        11 commits behind HEAD		
+github.com/rackspace/gophercloud        11 commits behind HEAD		
 github.com/tylerb/graceful              13 commits behind HEAD		
 github.com/vishvananda/netlink          3 commits behind HEAD		
 github.com/vishvananda/netns            Up to date			
