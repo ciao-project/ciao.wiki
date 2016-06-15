@@ -167,8 +167,8 @@ github.com/rackspace/gophercloud	        11 commits behind HEAD
 github.com/tylerb/graceful              13 commits behind HEAD		
 github.com/vishvananda/netlink          3 commits behind HEAD		
 github.com/vishvananda/netns            Up to date			
-golang.org/x/net	                        78 commits behind HEAD		
-gopkg.in/yaml.v2	                        Up to date		
+golang.org/x/net                        78 commits behind HEAD		
+gopkg.in/yaml.v2                        Up to date		
 ```
 
 Note this command can take some time to execute as it needs to first update the dependencies in your $GOPATH.  Some of the dependencies, like docker, can take a long time to sync.
