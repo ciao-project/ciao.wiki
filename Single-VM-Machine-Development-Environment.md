@@ -6,7 +6,7 @@ In this case Ciao is configured in a special all in one development mode where a
 
 # High Level Overview
 
-## Test Appliance
+## Test Software Appliance
 - A VM running running on a NATed Virtual network with its own DHCP server (recommended)
 OR
 - A physical machine.
