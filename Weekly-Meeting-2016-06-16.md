@@ -11,4 +11,5 @@
  * P2- https://github.com/01org/ciao/issues/267, markdryan
  * scrub
  * update/assign
-* TBD
+* Distributed tracing feedback
+ * https://github.com/01org/ciao/wiki/[RFC]-Tracing
