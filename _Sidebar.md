@@ -6,7 +6,7 @@
 * [[Release Process]]
 * [[QA]]
 * [[Vendoring FAQ]]
-* [[Single VM Development Environment]]
+* [Single VM Development Environment] (https://github.com/01org/ciao/wiki/Single-VM-Machine-Development-Environment)
 
 **Architecture**
 * [[Storage]]
