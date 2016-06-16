@@ -4,5 +4,4 @@
  * prioritize
  * scrub
  * update/assign
-* Smartsheet assigned items transition to Jira
 * TBD
