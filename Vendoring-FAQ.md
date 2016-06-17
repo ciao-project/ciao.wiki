@@ -118,6 +118,8 @@ you have made no local modifications to this dependency.
 6. go run ciao-vendor/ciao-vendor.go check
 7. Commit the changes to ciao-vendor.go and the vendor directory
 
+Note that the ciao release process requires you to ensure that all the unit tests for the new version of your vendored package pass.  This can be done easily using ciao vendor.  See 'How can I test a dependency?' below.
+
 ## How do I figure out who is using a given package?
 
 It can be useful to know which of the ciao and vendored packages depend on a given package.  For example, you might wish to remove a 3rd party dependency from ciao to reduce the maintenance overhead of the vendored packages.  You can only really do this if you know that the package in question is used by ciao components.  If it's also needed by a vendored package, you there's no point in removing it unless you also submit a PR to the upstream vendored package. ciao-vendor includes a command that prints the clients of a given package.
@@ -172,3 +174,13 @@ gopkg.in/yaml.v2                        Up to date
 ```
 
 Note this command can take some time to execute as it needs to first update the dependencies in your $GOPATH.  Some of the dependencies, like docker, can take a long time to sync.
+
+## How can I test a dependency?
+
+ciao-vendor contains a helper command called test to run the unit tests of a specific version of a given package.  It can be used as follows
+
+go run ciao-vendor/ciao-vendor.go test [-s] package version [go test flags]
+
+The -s switch can be used to run the unit tests via sudo.  This is necessary for some of our networking dependencies. Package is the normal package name, not the vendored name, e.g., github.com/vishvananda/netns.  Version is the branch or commit to test.  The version number can be proceeded by a number of arguments, e.g., -v, -race.  These arguments are passed directly to go test.
+
+go test can take a little bit of time to run as it first needs to go get the package, and all its dependencies including test dependencies, before it can run the unit tests. 
