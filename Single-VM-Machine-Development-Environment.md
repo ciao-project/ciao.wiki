@@ -145,6 +145,10 @@ Install the following packages which are required
     4. gcc, required to build some of the ciao dependencies
 
 
+On clear all of these dependencies can be satified by installing the following bundles
+```
+swupd bundle-add cloud-control go-basic os-core-dev
+```
 ### Setup password less sudo
 
 Setup passwordless sudo for the user
