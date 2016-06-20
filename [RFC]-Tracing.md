@@ -33,20 +33,28 @@ The basic ciao tracing unit is a **span**. A span represents ciao cluster event,
 * If span B is caused by span A, span B's parent will be span A.
 * A span can be the root of a ciao trace, and will have no parents.
 
+There are 2 types of spans:
+* Component specific spans: Those spans contain component specific (e.g. SSNTP, libsnnet,...) information (component name and component payload) that is built by the component itself. The span component payload is typically a marshaled JSON structured. Any trace caller can create component specific spans by implementing the `Spanner` interface.
+* Anonymous spans: Trace callers that only need to carry a string message can create anonymous spans that will not contain component specific payload. The component name for anonymous spans is set to `anonymous`.
+
 A span contains the following information:
 * Span UUID
 * Span parent UUID
 * SSNTP UUID, i.e. the SSNTP UUID of the ciao component that created that span
 * Span creation timestamp
+* Span component name
+* Span component payload
 * Span message, i.e. the actual log message
 
-For example, a root span would look like:
+For example, an anonymous root span would look like:
 
 ```
-span_UUID: "c73322e8-d5fe-4d57-874c-dcee4fd368cd"
-parent_UUID: "00000000-0000-0000-0000-000000000000"
-ssntp_UUID: "b265f62b-e957-47fd-a0a2-6dc261c7315c"
+spanUUID: "c73322e8-d5fe-4d57-874c-dcee4fd368cd"
+parentUUID: "00000000-0000-0000-0000-000000000000"
+ssntpUUID: "b265f62b-e957-47fd-a0a2-6dc261c7315c"
 created: "2016-06-02T15:04:05.999999999Z07:00"
+component: "anonymous"
+componentPayload: nil
 message: "StartWorkload for tenant 53cdd9ef-228f-4ce1-911d-706c2b41454a"
 ```
 
@@ -152,9 +160,16 @@ To be used by ciao components and libraries:
 
 * `package trace`
 * `type Tracer struct {}`: This is the tracer structure. Internally it maps to a tracing thread listening for traces creations by the local component
+```
+type Tracer struct {
+	ssntpUUID UUID
+	component Component
+	span Spanner
+}
+```
 * `type TraceContext struct {}`: This is the trace context to propagate at will.
 * `func NewTracer(ssntpUUID string) (*Tracer, *TraceContext, error)`: This will create the tracer thread.
-* `func (tracer *Tracer) Trace(context *TraceContext, format string, args ...interface{}) (*TraceContext)`: This is for components to call when they wish to create a ciao trace. Components willing to propagate tracing context should use the returne `TraceContext` pointer.
+* `func (tracer *Tracer) Trace(context *TraceContext, component interface{}, format string, args ...interface{}) (*TraceContext)`: This is for components to call when they wish to create a ciao trace. Components willing to propagate tracing context should use the returned `TraceContext` pointer.
 * `func (tracer *Tracer) GlogTrace(context *TraceContext, format string, args ...interface{}) (*TraceContext)`: Same as `Trace` but combined with a `glog` logger to also log locally.
 
 #### Ciao tracing HTTPS endpoints
