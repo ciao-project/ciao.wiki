@@ -12,7 +12,7 @@ The Ciao tracing architecture is designed on top of the following requirements:
 * Annotation API: The tracing infrastructure provides a tracing API for any Ciao component to generate their own custom traces. In order to prevent over zealous components from generating huge traces stacks, we will rate limit the number of pending traces per component.
 * Minimal application level impact: While Ciao components can generate their own traces, we will instrument low level libraries like the SSNTP and networking ones.
 * Security: All traces should be encrypted and sent over a TLS link.
-* Privacy: SSNTP traces payloads should be discarded as they could contain confidential and personal tenant information.
+* Privacy: When tracing, an SSNTP payload must be discarded and absolutely cannot be included in the trace as it could contain confidential and personal tenant information.
 * External access: We should provide a secure and simple API for providing external access to the tracing data.
 
 ##Architecture
