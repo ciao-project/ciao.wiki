@@ -188,6 +188,8 @@ type TraceContext struct {
 
 * `func NewTracer(ssntpUUID string) (*Tracer, *TraceContext, error)`: This will create the tracer thread.
 
+* `func (tracer *Tracer) Stop()`: This shuts the tracer routine down.
+
 * `func (tracer *Tracer) Trace(context *TraceContext, componentContext interface{}, format string, args ...interface{}) (*TraceContext)`: This is for components to call when they wish to create a ciao trace. Components willing to propagate tracing context should use the returned `TraceContext` pointer.
 
 * `func (tracer *Tracer) GlogTrace(context *TraceContext, componentContext interface{}, format string, args ...interface{}) (*TraceContext)`: Same as `Trace` but combined with a `glog` logger to also log locally.
