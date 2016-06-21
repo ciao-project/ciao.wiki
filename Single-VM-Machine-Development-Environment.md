@@ -24,12 +24,12 @@ This [NATed Virtual Network](http://libvirt.org/formatnetwork.html#examplesNAT) 
 
 
 ### Components running on the Appliance
-1. Controller 	
-2. Scheduler 	
-3. Compute+Network Node Agent (i.e. CN + NN Launcher)
-4. Workloads (Containers and VMs)
-5. WebUI
-6. Mock Openstack Services
+      1. Controller 	
+      2. Scheduler 	
+      3. Compute+Network Node Agent (i.e. CN + NN Launcher)
+      4. Workloads (Containers and VMs)
+      5. WebUI
+      6. Mock Openstack Services
 
 So the Appliance is also the CN, NN, Controller, WebUI and Scheduler (and hosts other openstack services)
 
@@ -139,10 +139,13 @@ Install latest docker for your distribution based on the instructions from Docke
 ### Install ciao dependencies
 
 Install the following packages which are required
-    1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
-    2. xorriso, to create ISO images for cloudinit
-    3. fuser, part of most distro's psmisc package
-    4. gcc, required to build some of the ciao dependencies
+
+
+
+      1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
+      2. xorriso, to create ISO images for cloudinit
+      3. fuser, part of most distro's psmisc package
+      4. gcc, required to build some of the ciao dependencies
 
 
 On clear all of these dependencies can be satified by installing the following bundles
