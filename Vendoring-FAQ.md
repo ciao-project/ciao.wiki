@@ -80,7 +80,7 @@ The differences between deps and packages is that deps shows you information abo
 
 ## What is this package root thing?
 
-Many of the ciao-vendor commands require a package root.  For simple packages that are stored in the top level of their repository, the package root is the same as the package name, i.e, the name you use in the import statement in go code.  However, some repos contain multiple packages.  In this case the package root of these packages is the name of their repo's top level package, even if the top level package doesn't actually exist, i.e., doesn't contain any go code.
+Many of the ciao-vendor commands require a package root.  For simple packages that are stored in the top level of their repository, the package root is the same as the package name, i.e, the name you use in the import statement in go code.  However, some repos contain multiple packages.  In this case the package root of these packages is the name of their repos' top level package, even if the top level package doesn't actually exist, i.e., doesn't contain any go code.
 
 For example, the package root of
 
