@@ -98,7 +98,7 @@ The package root is always unvendored.  So always use github.com/rackspace/gophe
 
 You can see the package root of the currently vendored packages using the
 
-go run ciao-vendor/ciao-vendor.go packages command
+go run ciao-vendor/ciao-vendor.go packages
 
 The package root is listed in the third column, currently erroneously called repo.
 
