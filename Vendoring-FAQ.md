@@ -96,6 +96,12 @@ github.com/rackspace/gophercloud
 
 The package root is always unvendored.  So always use github.com/rackspace/gophercloud and not github.com/01org/ciao/vendor/github.com/rackspace/gophercloud when passing the package root to ciao-vendor commands.
 
+You can see the package root of the currently vendored packages using the
+
+go run ciao-vendor/ciao-vendor.go packages command
+
+The package root is listed in the third column, currently erroneously called repo.
+
 ## How do I add a new dependency?
 
 1. Add the dependency to your code as normal.  Presumably you'll go get the dependency into your $GOPATH.
