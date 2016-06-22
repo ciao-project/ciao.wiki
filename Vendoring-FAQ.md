@@ -81,29 +81,44 @@ The differences between deps and packages is that deps shows you information abo
 
 ## How do I add a new dependency?
 
-This is a bit clunky at the moment.  Here's what you need to do.
-
 1. Add the dependency to your code as normal.  Presumably you'll go get the dependency into your $GOPATH.
-2. When you have your code working you need to decide which version of the dependency to use, and then edit the repos map at the top of ciao-vendor.go.  We'll update the tool soon to do this for you but for now you need to edit the file.  Let's say we wanted to vendor github.com/agtorre/gocolorize.  You'd do this by adding the following entry to the repos map
-    ```
-    "github.com/agtorre/gocolorize":     {"https://github.com/agtorre/gocolorize", "ece46eb", "MIT"},
-    ```
-    
-    * "github.com/agtorre/gocolorize" is the location of the repository that contains the package in $GOPATH/src.
-    * "https://github.com/agtorre/gocolorize" is the URL of the repository.  I'll remove this soon I think
-    * "ece46eb" is the version of the repository to check out
-    * "MIT" is the license.  We'll see if there is a way to detect this automatically.  For now you need to enter it by hand.
-3. Run the ciao-vendor tool
-    
+2. When you have your code working you can vendor your package.  First you need to know four pieces of information:
+ 1. The name of the root package that contains the package you wish to vendor.  This may or may not be the same as the name of the package you are vendoring.
+ 2. The version (the branch, the tag or the commit id) of the repo that contains the package you wish to use.
+ 3. The git URL of the repo, use https were possible
+ 4. The repos's license.
+3. When you have all this information you simply need to type
+
     cd $GOPATH/src/github.com/01org/ciao
     
-    go run ciao-vendor/ciao-vendor.go vendor
+    go run ciao-vendor/ciao-vendor.go vendornew rootpackagename version license URL
+
+    For example, to vendor the github.com/agtorre/gocolorize package we might type
+
+    go run ciao-vendor/ciao-vendor.go vendornew github.com/agtorre/gocolorize ece46eb MIT https://github.com/agtorre/gocolorize
     
     This might take some time as it will download the latest version of gocolorize.
 4. Check everything is vendored.  This might not be the case if gocolorize depends on other non-vendored dependencies.  You would then need to vendor them, i.e., go to step 2.
+
     go run ciao-vendor/ciao-vendor.go check.
 
-5. Check in the changes to ciao-vendor.go and the vendor folder.
+5. Check in the changes to ciao-vendor/packages.json and the vendor folder.
+
+## How do I vendor a package that is stored in the same repo as a package that has already been vendored?
+
+When ciao-vendor vendors a new package it only copies the files it needs from the repo that contains that package.  If at a later stage you update ciao to use a second package in the same repo, you will need to run the vendor tool again to vendor the new package.  The good news is that ciao-vendor already has all the information it needs to vendor the new package. All you need to do is to:
+
+1. Modify your ciao code to import the new package.
+2. Run the vendor tool
+
+    cd $GOPATH/src/github.com/01org/ciao
+    
+    go run ciao-vendor/ciao-vendor.go vendor
+3. Check everything is vendored.
+
+    go run ciao-vendor/ciao-vendor.go check.
+
+4. Check in the changes to the vendor folder.
 
 ## How do I update a dependency?
 
