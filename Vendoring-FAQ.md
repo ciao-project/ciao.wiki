@@ -130,7 +130,7 @@ The package root is listed in the third column, currently erroneously called rep
 
 ## How do I vendor a package that is stored in the same repo as a package that has already been vendored?
 
-When ciao-vendor vendors a new package it only copies the files it needs from the repo that contains that package.  If at a later stage you update ciao to use a second package in the same repo, you will need to run the vendor tool again to vendor the new package.  The good news is that ciao-vendor already has all the information it needs to vendor the new package. All you need to do is to:
+When ciao-vendor vendors a new package it only copies the files it needs from the repo that contains that package.  If at a later stage you update ciao to use a second package from the same repo, you will need to run the vendor tool again to vendor the new package.  The good news is that ciao-vendor already has all the information it needs to vendor the new package. All you need to do is to:
 
 1. Check to see whether the repo that contains your package is already synced in your local $GOPATH.  If it is, ensure that you have made no local modifications to this dependency.
 2. Modify your ciao code to import the new package.
