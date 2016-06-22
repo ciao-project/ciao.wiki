@@ -82,12 +82,13 @@ The differences between deps and packages is that deps shows you information abo
 ## How do I add a new dependency?
 
 1. Add the dependency to your code as normal.  Presumably you'll go get the dependency into your $GOPATH.
-2. When you have your code working you can vendor your package.  First you need to know four pieces of information:
+2. Check to see whether the repo that contains your package is already synced in your local $GOPATH.  If it is, ensure that you have made no local modifications to this dependency.
+3. When you have your code working you can vendor your package.  First you need to know four pieces of information:
  1. The name of the root package that contains the package you wish to vendor.  This may or may not be the same as the name of the package you are vendoring.
  2. The version (the branch, the tag or the commit id) of the repo that contains the package you wish to use.
  3. The git URL of the repo, use https were possible
  4. The repos's license.
-3. When you have all this information you simply need to type
+4. When you have all this information you simply need to type
 
     cd $GOPATH/src/github.com/01org/ciao
     
@@ -98,42 +99,45 @@ The differences between deps and packages is that deps shows you information abo
     go run ciao-vendor/ciao-vendor.go vendornew github.com/agtorre/gocolorize ece46eb MIT https://github.com/agtorre/gocolorize
     
     This might take some time as it will download the latest version of gocolorize.
-4. Check everything is vendored.  This might not be the case if gocolorize depends on other non-vendored dependencies.  You would then need to vendor them, i.e., go to step 2.
+5. Check everything is vendored.  This might not be the case if gocolorize depends on other non-vendored dependencies.  You would then need to vendor them, i.e., go to step 2.
 
     go run ciao-vendor/ciao-vendor.go check.
 
-5. Check in the changes to ciao-vendor/packages.json and the vendor folder.
+6. Check in the changes to ciao-vendor/packages.json and the vendor folder.
 
 ## How do I vendor a package that is stored in the same repo as a package that has already been vendored?
 
 When ciao-vendor vendors a new package it only copies the files it needs from the repo that contains that package.  If at a later stage you update ciao to use a second package in the same repo, you will need to run the vendor tool again to vendor the new package.  The good news is that ciao-vendor already has all the information it needs to vendor the new package. All you need to do is to:
 
-1. Modify your ciao code to import the new package.
-2. Run the vendor tool
+1. Check to see whether the repo that contains your package is already synced in your local $GOPATH.  If it is, ensure that you have made no local modifications to this dependency.
+2. Modify your ciao code to import the new package.
+3. Run the vendor tool
 
     cd $GOPATH/src/github.com/01org/ciao
     
     go run ciao-vendor/ciao-vendor.go vendor
-3. Check everything is vendored.
+4. Check everything is vendored.
 
     go run ciao-vendor/ciao-vendor.go check.
 
-4. Check in the changes to the vendor folder.
+5. Check in the changes to the vendor folder.
 
 ## How do I update a dependency?
 
-Again this is a little clunky right now.  We'll add a special command for doing this but right now.
-
 1. Check to see whether the dependency is already synced in your local $GOPATH.  If it is, ensure that
 you have made no local modifications to this dependency.
-2. Update the version in the repos map in ciao-vendor.go.
-3. cd $GOPATH/src/github.com/01org/ciao
-4. Delete the existing repo under the vendor directory.  So if we were going to update github.com/docker/distribution we'd do rm -rf vendor/github.com/docker/distribution
-5. go run ciao-vendor/ciao-vendor.go vendor
-6. go run ciao-vendor/ciao-vendor.go check
-7. Commit the changes to ciao-vendor.go and the vendor directory
+2. Run the vendor tool
+
+   cd $GOPATH/src/github.com/01org/ciao
+   
+   go run ciao-vendor/ciao-vendor.go revendor rootpackagename version
+
+3. go run ciao-vendor/ciao-vendor.go check
+4. Commit the changes to ciao-vendor/packages.json and the vendor directory
 
 Note that the ciao release process requires you to ensure that all the unit tests for the new version of your vendored package pass.  This can be done easily using ciao vendor.  See 'How can I test a dependency?' below.
+
+Also, revendoring updates all the vendored packages that shared the same repo. 
 
 ## How do I figure out who is using a given package?
 
