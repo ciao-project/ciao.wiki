@@ -76,8 +76,25 @@ To see all the individual packages type
 
 go run ciao-vendor/ciao-vendor.go packages
 
-The differences between deps and packages is that deps shows you information about the git repos in which our dependencies are stored where are packages shows information about the individual packages.  Packages will typically have more results as we use multiple packages from some repos.
+The differences between deps and packages is that deps shows you information about the git repos in which our dependencies are stored where as packages shows information about the individual packages.  Packages will typically have more results as we use multiple packages from some repos.
 
+## What is this package root thing?
+
+Many of the ciao-vendor commands require a package root.  For simple packages that are stored in the top level of their repository, the package root is the same as the package name, i.e, the name you use in the import statement in go code.  However, some repos contain multiple packages.  In this case the package root of these packages is the name of their repo's top level package, even if the top level package doesn't actually exist, i.e., doesn't contain any go code.
+
+For example, the package root of
+
+github.com/rackspace/gophercloud/openstack/identity/v2/tenants
+
+and
+
+github.com/rackspace/gophercloud/openstack/identity/v2/tokens
+
+is
+
+github.com/rackspace/gophercloud
+
+The package root is always unvendored.  So always use github.com/rackspace/gophercloud and not github.com/01org/ciao/vendor/github.com/rackspace/gophercloud when passing the package root to ciao-vendor commands.
 
 ## How do I add a new dependency?
 
