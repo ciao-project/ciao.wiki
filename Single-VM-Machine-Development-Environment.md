@@ -166,10 +166,11 @@ iface macvlan0 inet dhcp
    [Network]
    MACVLAN=vmbridge
    ```
-4. Restart systemd.network:
+4. Enable systemd.network:
    ```
-   systemctl start systemd-networkd.service
+   systemctl enable systemd-networkd.service
    ```
+5. Reboot
 
 #### Hairpin mode
 
