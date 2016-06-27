@@ -75,7 +75,7 @@ Set the CPU mode to
 ```
 With this setting, the CPU visible to the guest will be exactly the same as the host CPU, including e.g. virtualization capabilities. Without this you can not do nested virtualization, and this is exactly what this single VM does when launching instances on a VM.
 
-On **Fedora**, nested vitualization is disabled by default. So before going any further you'll have to as root/sudo:
+On **Fedora**, nested vitualization is disabled by default. So before going any further you'll have to enable this feature:
 
 1. `rmmod kvm_intel` or `rmmod kvm_amd`
 2. Edit `/etc/modprobe.d/kvm.conf` to enable nested virtualization. `/etc/modprobe.d/kvm.conf` should look like this:
