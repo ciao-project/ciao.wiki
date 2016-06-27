@@ -146,6 +146,7 @@ iface macvlan0 inet dhcp
  
    [MACVLAN]
    Mode=bridge
+   DHCP=no
    ```
 2. Configure the macvlan device's interface:
    ```
