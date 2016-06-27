@@ -171,7 +171,8 @@ iface macvlan0 inet dhcp
    ```
    systemctl enable systemd-networkd.service
    ```
-5. Reboot
+5. Disable NetworkManager: `systemctl disable NetworkManager`
+6. Reboot
 
 #### Hairpin mode
 
