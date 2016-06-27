@@ -157,11 +157,11 @@ iface macvlan0 inet dhcp
   IPForward=yes
   DHCP=yes
   ```
-3. Let's put our physical interface on the macvlan network. If your physical interface is e.g. `enp0s20u2`:
+3. Let's put our physical interface on the macvlan network. If your physical interface is e.g. `ens3`:
    ```
-   # /etc/systemd/network/enp0s20u2.network
+   # /etc/systemd/network/ens3.network
    [Match]
-   Name=enp0s20u2
+   Name=ens3
  
    [Network]
    MACVLAN=vmbridge
