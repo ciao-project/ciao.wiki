@@ -119,27 +119,25 @@ iface macvlan0 inet dhcp
 **On systemd OS (Fedora, RHEL, Debian)**
 
 1. You need to create a macvlan networking device (netdev):
-```
-# /etc/systemd/network/vmbridge.netdev
-[NetDev]
-Name=vmbridge
-Kind=macvlan
+   ```
+   # /etc/systemd/network/vmbridge.netdev
+   [NetDev]
+   Name=vmbridge
+   Kind=macvlan
  
-[MACVLAN]
-Mode=bridge
-```
-
+   [MACVLAN]
+   Mode=bridge
+   ```
 2. Configure the macvlan device's interface:
-```
-# /etc/systemd/network/vmbridge.network
-[Match]
-Name=vmbridge
+   ```
+   # /etc/systemd/network/vmbridge.network
+  [Match]
+  Name=vmbridge
  
-[Network]
-IPForward=yes
-DHCP=yes
-```
-
+  [Network]
+  IPForward=yes
+  DHCP=yes
+  ```
 3. Let's put our physical interface on the macvlan network. If your physical interface is e.g. `enp0s20u2`:
 ```
 # /etc/systemd/network/enp0s20u2.network
