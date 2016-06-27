@@ -135,7 +135,7 @@ iface macvlan0 inet dhcp
         pre-up ip link add link eth0 name macvlan0 type macvlan mode bridge
 ```
 
-**On systemd OS (Fedora, RHEL, Debian)**
+**On systemd based distributions (Fedora, RHEL, Debian, etc...)**
 
 1. You need to create a macvlan networking device (netdev):
    ```
