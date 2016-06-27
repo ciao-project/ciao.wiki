@@ -73,6 +73,7 @@ Set the CPU mode to
 <cpu mode='host-passthrough'>
 </cpu>
 ```
+With this setting, the CPU visible to the guest will be exactly the same as the host CPU, including e.g. virtualization capabilities. Without this you can not do nested virtualization, and this is exactly what this single VM does when launching instances on a VM.
 
 ### Setup Networking 
 
@@ -94,6 +95,7 @@ This can be achieved for example on ubuntu 14.04 by setting up your /etc/network
 
 Note: Please verify that you have network connectivity and the macvlan interface has an IP. 
 
+**On Ubuntu**:
 ```
 # This file describes the network interfaces available on your system
 # and how to activate them. For more information, see interfaces(5).
@@ -114,6 +116,41 @@ iface macvlan0 inet dhcp
         pre-up ip link add link eth0 name macvlan0 type macvlan mode bridge
 ```
 
+**On systemd OS (Fedora, RHEL, Debian)**
+1. You need to create a macvlan networking device (netdev):
+```
+# /etc/systemd/network/vmbridge.netdev
+[NetDev]
+Name=vmbridge
+Kind=macvlan
+ 
+[MACVLAN]
+Mode=bridge
+```
+2. Configure the macvlan device's interface:
+```
+# /etc/systemd/network/vmbridge.network
+[Match]
+Name=vmbridge
+ 
+[Network]
+IPForward=yes
+DHCP=yes
+```
+3. Let's put our physical interface on the macvlan network. If your physical interface is e.g. `enp0s20u2`:
+```
+# /etc/systemd/network/enp0s20u2.network
+[Match]
+Name=enp0s20u2
+ 
+[Network]
+MACVLAN=vmbridge
+```
+
+4. Restart systemd.network:
+```
+systemctl start systemd-networkd.service
+```
 
 #### Hairpin mode
 
