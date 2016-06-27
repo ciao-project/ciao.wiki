@@ -139,19 +139,18 @@ iface macvlan0 inet dhcp
   DHCP=yes
   ```
 3. Let's put our physical interface on the macvlan network. If your physical interface is e.g. `enp0s20u2`:
-```
-# /etc/systemd/network/enp0s20u2.network
-[Match]
-Name=enp0s20u2
+   ```
+   # /etc/systemd/network/enp0s20u2.network
+   [Match]
+   Name=enp0s20u2
  
-[Network]
-MACVLAN=vmbridge
-```
-
+   [Network]
+   MACVLAN=vmbridge
+   ```
 4. Restart systemd.network:
-```
-systemctl start systemd-networkd.service
-```
+   ```
+   systemctl start systemd-networkd.service
+   ```
 
 #### Hairpin mode
 
