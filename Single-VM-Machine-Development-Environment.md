@@ -112,7 +112,7 @@ This mode requires some re-configuration of the appliance to move the primary ne
 
 This can be achieved for example on ubuntu 14.04 by setting up your /etc/network/interfaces as follows and rebooting the system. 
 
-Note: Please verify that you have network connectivity and the macvlan interface has an IP. 
+Note: Please verify that you have network connectivity and the macvlan interface has an IP. Also ensure that the physical interface does not have an IP address
 
 **On Ubuntu**:
 ```
