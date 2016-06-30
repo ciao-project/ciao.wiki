@@ -12,3 +12,8 @@
  * scrub
  * update/assign
 * OpenStack Big Tent: to apply or not to apply?  Happenings in June regarding the golang in OpenStack tend to preclude us at this point as an official project.  The door is open to be an non-official project though still.  Weigh the merits of striving to remain close to OpenStack versus letting ourselves be pushed away.
+
+
+
+## Minutes
+meeting bot had an issue...need to have somebody copy/paste their irc client's logs here
