@@ -13,10 +13,8 @@
  * update/assign
 * OpenStack Big Tent: to apply or not to apply?  Happenings in June regarding the golang in OpenStack tend to preclude us at this point as an official project.  The door is open to be an non-official project though still.  Weigh the merits of striving to remain close to OpenStack versus letting ourselves be pushed away.
 
-
-
 ## Minutes
-meeting bot had an issue...need to have somebody copy/paste their irc client's logs here
+The meeting bot had an issue. I've pasted the full IRC logs at below and tried to manually extract the meeting summary.  Several sections are missing though.  There's no action items by person for example.  Normal service should resume next week.
 
 ### Meeting summary
 
@@ -63,6 +61,19 @@ meeting bot had an issue...need to have somebody copy/paste their irc client's l
     * Our openstack talk getting accepted might be a sign that it's worth pursuing BigTent and that we're not locked out
     * Note it seems that you can be part of open stack without being part of Big Tent, but we're not quite sure what this means
     * ACTION: markusry put openstack back on the agenda for next week to discuss further.
+
+### People Preset
+
+* <leoswaldo> o/
+* <tcpepper> o/
+* <fuentess> o/
+* <markusry> o/
+* <mrkz> o/
+* <carlosag> o/
+* <_erick0zcr> o/
+* <obedmr-> o/
+* <mcastelino> o/
+* <sameo> o/
 
 ### Full IRC log
 
