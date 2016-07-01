@@ -64,16 +64,16 @@ The meeting bot had an issue. I've pasted the full IRC logs at below and tried t
 
 ### People Preset
 
-* <leoswaldo> o/
-* <tcpepper> o/
-* <fuentess> o/
-* <markusry> o/
-* <mrkz> o/
-* <carlosag> o/
-* <_erick0zcr> o/
-* <obedmr-> o/
-* <mcastelino> o/
-* <sameo> o/
+* leoswaldo
+* tcpepper
+* fuentess
+* markusry
+* mrkz
+* carlosag
+* _erick0zcr
+* obedmr-
+* mcastelino
+* sameo
 
 ### Full IRC log
 
