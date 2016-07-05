@@ -14,6 +14,8 @@ Because the ciao master must always be ready to release, we will push pull reque
 
 There are 2 gatekeepers for master who can merge pull requests after the required checks have passed: one in Europe and one in the US. Gatekeepers rotate every 2 weeks.
 
+If a pull request is submitted for early feedback and it is not yet ready for merging, it should be marked [DO NOT MERGE] at the start of the subject line. 
+
 [[Gatekeeper schedule]]		
 
 Additionally, each component has it’s own gatekeeper who is required to review the code for their component prior to merging.  
