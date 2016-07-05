@@ -10,6 +10,7 @@
 
 **Architecture**
 * [[Storage]]
+* [[Tracing]]
 * [[Configuration]]
 
 **Usage**
