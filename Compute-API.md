@@ -39,8 +39,16 @@ Below you will find the definition for CIAO's Compute API requests
 
 
 ## CNCIs
+
 | Method | Request        | Action       |
 |--------|----------------|--------------|
 | GET    | /v2.1/cncis    | List CNCIs   |
 | GET    | /v2.1/cncis/{cnci}/detail | List CNCI detail |
 
+
+## Events
+
+| Method | Request        | Action       |
+|--------|----------------|--------------|
+| GET    | /v2.1/events   | List Events  |
+| DELETE | /v2.1/events   | Clear Events |
