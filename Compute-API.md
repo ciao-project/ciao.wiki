@@ -12,9 +12,35 @@ Below you will find the definition for CIAO's Compute API requests
 | Method | Request        | Action       |
 |--------|----------------|--------------|
 | POST   | /v2.1/{tenant}/servers | Create Server |
-| GET    | /v2.1/{tenant}/servers/detail | List Servers Details |
+| GET    | /v2.1/{tenant}/servers/detail | List Servers |
 | GET    | /v2.1/{tenant}/servers/{server} | Show Server Details |
 | DELETE | /v2.1/{tenant}/servers/{server} | Delete Server |
 | POST   | /v2.1/{tenant}/servers/action | Tenant Server Action|
 | POST   | /v2.1/{tenant}/servers/{server}/action | Server Action |
+
+
+## Flavors
+
+| Method | Request        | Action       |
+|--------|----------------|--------------|
+| GET    | /v2.1/{tenant}/flavors | List Flavors |
+| GET    | /v2.1/{tenant}/flavors/detail | List Flavors Details |
+| GET    | /v2.1/{tenant}/flavors/{flavor} | Show Flavor Details |
+| GET    | /v2.1/flavors/{flavor}/servers/detail | List Servers Detail of Flavor |
+
+
+## Nodes
+
+| Method | Request        | Action       |
+|--------|----------------|--------------|
+| GET    | /v2.1/nodes    | List Nodes   |
+| GET    | /v2.1/nodes/summary | List Nodes Summary |
+| GET    | /v2.1/nodes/{node}/servers/detail | List Servers in Node |
+
+
+## CNCIs
+| Method | Request        | Action       |
+|--------|----------------|--------------|
+| GET    | /v2.1/cncis    | List CNCIs   |
+| GET    | /v2.1/cncis/{cnci}/detail | List CNCI detail |
 
