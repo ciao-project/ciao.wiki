@@ -52,3 +52,13 @@ Below you will find the definition for CIAO's Compute API requests
 |--------|----------------|--------------|
 | GET    | /v2.1/events   | List Events  |
 | DELETE | /v2.1/events   | Clear Events |
+| GET    | /v2.1/{tenant}/events" | List Event of a Tenant|
+
+
+## Traces
+
+| Method | Request        | Action       |
+|--------|----------------|--------------|
+| GET    | /v2.1/traces   | List Traces  |
+| GET    | /v2.1/traces/{label} | Trace Data|
+
