@@ -20,7 +20,7 @@ If an error occurs while processing our API request, you get a non 2xx API statu
 
 `"name"`: Name of Code. String type.
 
-`"message"`: A more meaningful message describing the error.
+`"message"`: A more meaningful message describing the error. String type.
 
 
 For a full description of names refer to [Golang net/http package docs](https://golang.org/pkg/net/http/)
