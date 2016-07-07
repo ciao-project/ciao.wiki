@@ -19,3 +19,4 @@
 
 **[[API Reference]]**
 * [[CIAO - OpenStack Compatibility for Rally Benchmarking]]
+* [[HTTP Return Error Codes Format]]
