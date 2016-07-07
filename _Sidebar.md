@@ -18,3 +18,4 @@
 * [Getting Started](https://clearlinux.org/documentation/ciao-cluster-setup.html)
 
 **[[API Reference]]**
+* [[CIAO - OpenStack Compatibility for Rally Benchmarking]]
