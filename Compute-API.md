@@ -62,3 +62,11 @@ Below you will find the definition for CIAO's Compute API requests
 | GET    | /v2.1/traces   | List Traces  |
 | GET    | /v2.1/traces/{label} | Trace Data|
 
+
+## Tenants
+
+| Method | Request        | Action       |
+|--------|----------------|--------------|
+| GET    | /v2.1/tenants  | List Tenants |
+| GET    | /v2.1/{tenant}/quotas | List Tenant Quotas |
+| GET    | /v2.1/{tenant}/resources | List Tenant Resources |
