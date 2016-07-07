@@ -16,3 +16,5 @@
 **Usage**
 * [[Configuration]]
 * [Getting Started](https://clearlinux.org/documentation/ciao-cluster-setup.html)
+
+**API Reference** (https://github.com/01org/ciao/wiki/API-Reference)
