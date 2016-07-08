@@ -5,6 +5,14 @@
 
 Below you will find the definition for CIAO's Compute API requests  
   
+## Versions
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /              | List API Versions | Pending |
+| GET    | /v2.1          | Show API v2.1 | Pending |
+| POST   | /v2            | Show API v2  | Pending |
+
 
 ## Servers
 
