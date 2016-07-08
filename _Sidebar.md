@@ -16,8 +16,8 @@
 **Usage**
 * [[Configuration]]
 * [Getting Started](https://clearlinux.org/documentation/ciao-cluster-setup.html)
+* [[OpenStack Rally Benchmarking]]
 
 **[[API Reference]]**
-* [[CIAO - OpenStack Compatibility for Rally Benchmarking]]
 * [[HTTP Return Error Codes Format]]
 * [Compute API](Compute API)
