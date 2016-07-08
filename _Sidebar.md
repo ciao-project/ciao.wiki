@@ -20,4 +20,4 @@
 
 **[[HTTPS API]]**
 * [[Compute API]]
-* [[HTTP Return Error Codes Format]]
+* [[Error Codes Format]]
