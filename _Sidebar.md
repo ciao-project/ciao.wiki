@@ -18,6 +18,6 @@
 * [Getting Started](https://clearlinux.org/documentation/ciao-cluster-setup.html)
 * [[OpenStack Rally Benchmarking]]
 
-**[[API Reference]]**
+**[[HTTPS API]]**
 * [[Compute API]]
 * [[HTTP Return Error Codes Format]]
