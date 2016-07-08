@@ -19,5 +19,5 @@
 * [[OpenStack Rally Benchmarking]]
 
 **[[API Reference]]**
+* [[Compute API]]
 * [[HTTP Return Error Codes Format]]
-* [Compute API](Compute API)
