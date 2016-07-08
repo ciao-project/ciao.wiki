@@ -14,3 +14,4 @@ The individual ciao packages are maintained primarily by the following developer
 * testutil Kristen Carlson Accardi
 * payloads Samuel Ortiz
 * test-cases: Mark Ryan
+* configuration: Samuel Ortiz
