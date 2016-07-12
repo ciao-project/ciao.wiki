@@ -11,7 +11,7 @@ The individual ciao packages are maintained primarily by the following developer
 * ssntp: Samuel Ortiz
 * vendor: Mark Ryan
 * ciao-{launcher,vendor}: Mark Ryan
-* testutil Kristen Carlson Accardi
+* testutil Tim Pepper
 * payloads Samuel Ortiz
 * test-cases: Mark Ryan
 * configuration: Samuel Ortiz
