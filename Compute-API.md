@@ -26,7 +26,46 @@ Below you will find the definition for CIAO's Compute API requests
 | DELETE | /v2.1/{tenant}/servers/{server} | Delete Server | Done |
 | PUT    | /v2.1/​{tenant}​/servers/​{server} | Update Server | Pending​
 | POST   | /v2.1/{tenant}/servers/action | Tenant Server Action| Done |
-| POST   | /v2.1/{tenant}/servers/{server}/action | Server Action | Done |
+
+### Servers Action
+
+| Method | Request        | Server Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/{tenant}/servers/{server}/action | Start server (os-start action) | Done |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Stop server (os-stop action)| Done |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Delete server (os-delete action)| Done |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Reboot server (reboot action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Add (associate) fixed IP (addFixedIp action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Add (associate) floating IP (addFloatingIp action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Change administrative password  | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Confirm resized server (confirmResize action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Create image (createImage action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Evacuate server (evacuate action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Force-delete server (forceDelete action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Lock server (lock action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Pause server (pause action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Show console output (os-getConsoleOutput action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Get RDP console (os-getRDPConsole action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Get serial console (os-getSerialConsole action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Get SPICE console (os-getSPICEConsole action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Get VNC console (os-getVNCConsole action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Rebuild server (rebuild action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Remove (disassociate) fixed IP (removeFixedIp action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Remove (disassociate) floating IP (removeFloatingIp action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Rescue server (rescue action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Resize server (resize action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Restore soft-deleted instance (restore action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Resume suspended server (resume action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Revert resized server (revertResize action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Shelve server (shelve action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Shelf-offload (remove) server (shelveOffload action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Unlock server (unlock action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Unpause server (unpause action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Unrescue server (unrescue action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Unshelve (restore) shelved server (unshelve action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Add security group to a server (addSecurityGroup action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Remove security group from a server (removeSecurityGroup action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Trigger crash dump in server (trigger_crash_dump action) | Pending |
 
 
 ## Flavors
