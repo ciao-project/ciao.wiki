@@ -68,6 +68,22 @@ Below you will find the definition for CIAO's Compute API requests
 | POST   | /v2.1/{tenant}/servers/{server}/action | Trigger crash dump in server (trigger_crash_dump action) | Pending |
 
 
+### Servers - Administrative actions
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/{tenant}/servers/{server}/action | Create server back up (createBackup action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Inject network information (injectNetworkInfo action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Migrate server (migrate action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Live-migrate server (os-migrateLive action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Reset networking on a server (resetNetwork action) | Pending |
+| POST   | /v2.1/{tenant}/servers/{server}/action | Reset server state (os-resetState action) | Pending |
+
+
+### Servers Diagnostics
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant}​/servers/​{server}​/diagnostics | Show server diagnostics | Pending |
+
 ## Flavors
 
 | Method | Request        | Action       | Status |
