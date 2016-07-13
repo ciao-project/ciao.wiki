@@ -136,14 +136,12 @@ Below you will find the definition for CIAO's Compute API requests
 | GET    | /v2.1/​{tenant}​/servers/​{server}​/os-virtual-interfaces | List virtual interfaces | Pending |
 
 ### Servers with Volume Attachments
-### Servers virtual interfaces
 | Method | Request        | Action       | Status |
 |--------|----------------|--------------|--------|
 | POST   | /v2.1/​{tenant}​/servers/​{server}​/os-volume_attachments | Attach volume to server | Pending |
 | GET    | /v2.1/​{tenant}​/servers/​{server}​/os-volume_attachments | List volume attachments | Pending |
 | GET    | /v2.1/​{tenant}​/servers/​{server}​/os-volume_attachments | Show volume attachment details | Pending |
 | DELETE | /v2.1/​{tenant}​/servers/​{server}​/os-volume_attachments | Detach volume | Pending |
-
 
 
 ## Flavors
@@ -156,6 +154,25 @@ Below you will find the definition for CIAO's Compute API requests
 | GET    | /v2.1/{tenant}/flavors/{flavor} | Show Flavor Details | Done |
 | GET    | /v2.1/flavors/{flavor}/servers/detail | List Servers Detail of Flavor | Done |
 | DELETE | /v2.1/​{tenant}​/flavors/​{flavor}​ | Delete flavor | Pending |
+
+### Flavors access
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/flavors/os-flavor-access | List flavor access information for given flavor | Pending |
+| POST   | /v2.1/​{tenant}​/flavors/os-flavor-access/​{flavor}​/action | Add flavor access to tenant | Pending |
+| POST   | /v2.1/​{tenant}​/flavors/os-flavor-access/​{flavor}​/action | Remove flavor access from tenant | Pending |
+
+### Flavors extra-specs
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant}​/flavors/​{flavor}​/os-extra_specs | Create extra specs for a flavor | Pending |
+| GET    | /v2.1/​{tenant}​/flavors/​{flavor}​/os-extra_specs | List extra specs for a flavor | Pending |
+| GET    | /v2.1/​{tenant}​/flavors/​{flavor}​/os-extra_specs/​{flavor_extra_spec_key}​ | Show an extra spec for a flavor | Pending |
+| PUT    | /v2.1/​{tenant}​/flavors/​{flavor}​/os-extra_specs/​{flavor_extra_spec_key}​ | Update an extra spec for a flavor | Pending |
+| DELETE | /v2.1/​{tenant}​/flavors/​{flavor}​/os-extra_specs/​{flavor_extra_spec_key}​ | Delete an extra spec for a flavor | Pending |
+
 
 ## Nodes
 
