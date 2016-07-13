@@ -216,6 +216,13 @@ Below you will find the definition for CIAO's Compute API requests
 | DELETE | /v2.1/​{tenant}​/images/​{image}​/metadata/​{key}​ | Delete image metadata item | Pending |
 
 
+## Guest Agents
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant}​/os-agents | Create agent build | Pending |
+| GET    | /v2.1/​{tenant}​/os-agents | List agent builds | Pending |
+| DELETE | /v2.1/​{tenant}​/os-agents | Delete agent build | Pending |
+| PUT    | /v2.1/​{tenant}​/os-agents/​{agent_build}​ | Update agent build | Pending |
 
 ## Nodes
 
