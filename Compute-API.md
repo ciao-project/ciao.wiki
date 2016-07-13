@@ -84,6 +84,35 @@ Below you will find the definition for CIAO's Compute API requests
 |--------|----------------|--------------|--------|
 | POST   | /v2.1/​{tenant}​/servers/​{server}​/diagnostics | Show server diagnostics | Pending |
 
+
+### Servers IPs
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/ips | List IPs | Pending
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/ips/​{network_label}​ | Show IP details | Pending
+
+
+### Server metadata
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/metadata | List all metadata | Pending |
+| PUT    | /v2.1/​{tenant}​/servers/​{server}​/metadata | Create or replace metadata items | Pending |
+| POST   | /v2.1/​{tenant}​/servers/​{server}​/metadata | Update metadata items | Pending |
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/metadata/​{key}​ | Show metadata item details | Pending |
+| PUT    | /v2.1/​{tenant}​/servers/​{server}​/metadata/​{key}​ | Create or update metadata item | Pending |
+| DELETE | /v2.1/​{tenant}​/servers/​{server}​/metadata/​{key}​ | Delete metadata item | Pending |
+
+
+### Server os-instance-actions
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-instance-actions | List actions for server | Pending |
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-instance-actions/​{request}​ | Show server action details | Pending |
+
+
+
 ## Flavors
 
 | Method | Request        | Action       | Status |
