@@ -19,10 +19,12 @@ Below you will find the definition for CIAO's Compute API requests
 
 | Method | Request        | Action       | Status |
 |--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/servers | List Servers | Pending |
 | POST   | /v2.1/{tenant}/servers | Create Server | Done |
 | GET    | /v2.1/{tenant}/servers/detail | List Servers | Done |
 | GET    | /v2.1/{tenant}/servers/{server} | Show Server Details | Done | 
 | DELETE | /v2.1/{tenant}/servers/{server} | Delete Server | Done |
+| PUT    | /v2.1/​{tenant}​/servers/​{server} | Update Server | Pending​
 | POST   | /v2.1/{tenant}/servers/action | Tenant Server Action| Done |
 | POST   | /v2.1/{tenant}/servers/{server}/action | Server Action | Done |
 
