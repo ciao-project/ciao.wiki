@@ -201,8 +201,20 @@ Below you will find the definition for CIAO's Compute API requests
 |--------|----------------|--------------|--------|
 | GET    | /v2.1/​{tenant}​/images | List images | Pending |
 | GET    | /v2.1/​{tenant}​/images/detail | List images details | Pending |
-| GET    | /v2.1/​{tenant_id}​/images/​{image_id}​ | Show image details | Pending |
-| DELETE | /v2.1/​{tenant_id}​/images/​{image_id}​ | Delete image | Pending |
+| GET    | /v2.1/​{tenant}​/images/​{image}​ | Show image details | Pending |
+| DELETE | /v2.1/​{tenant}​/images/​{image}​ | Delete image | Pending |
+
+### Image Metadata
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/images/​{image}​/metadata | Show image metadata | Pending |
+| PUT    | /v2.1/​{tenant}​/images/​{image}​/metadata | Create or replace image metadata | Pending |
+| POST   | /v2.1/​{tenant}​/images/​{image}​/metadata | Update image metadata items | Pending |
+| GET    | /v2.1/​{tenant}​/images/​{image}​/metadata/​{key}​ | Show image metadata item details | Pending |
+| PUT    | /v2.1/​{tenant}​/images/​{image}​/metadata/​{key}​ | Create or update image metadata item | Pending |
+| DELETE | /v2.1/​{tenant}​/images/​{image}​/metadata/​{key}​ | Delete image metadata item | Pending |
+
 
 
 ## Nodes
