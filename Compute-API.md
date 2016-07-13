@@ -173,6 +173,37 @@ Below you will find the definition for CIAO's Compute API requests
 | PUT    | /v2.1/​{tenant}​/flavors/​{flavor}​/os-extra_specs/​{flavor_extra_spec_key}​ | Update an extra spec for a flavor | Pending |
 | DELETE | /v2.1/​{tenant}​/flavors/​{flavor}​/os-extra_specs/​{flavor_extra_spec_key}​ | Delete an extra spec for a flavor | Pending |
 
+## Keypairs
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/os-keypairs | List keypairs | Pending |
+| POST   | /v2.1/​{tenant}​/os-keypairs | Create or import keypair | Pending |
+| DELETE | /v2.1/​{tenant}​/os-keypairs/​{keypair_name}​ | Delete keypair | Pending |
+| GET    | /v2.1/​{tenant}​/os-keypairs/​{keypair_name}​ | Show keypair details | Pending
+
+## Limits
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/limits | Show rate and absolute limits | Pending |
+
+## Extensions 
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/extensions | List extensions | Pending |
+| GET    | /v2.1/​{tenant}​/extensions/​{alias}​ | Show extension details | Pending |
+
+## Images
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/images | List images | Pending |
+| GET    | /v2.1/​{tenant}​/images/detail | List images details | Pending |
+| GET    | /v2.1/​{tenant_id}​/images/​{image_id}​ | Show image details | Pending |
+| DELETE | /v2.1/​{tenant_id}​/images/​{image_id}​ | Delete image | Pending |
+
 
 ## Nodes
 
