@@ -151,10 +151,11 @@ Below you will find the definition for CIAO's Compute API requests
 | Method | Request        | Action       | Status |
 |--------|----------------|--------------|--------|
 | GET    | /v2.1/{tenant}/flavors | List Flavors | Done |
+| POST   | /v2.1/​{tenant}​/flavors | Create flavor | Pending |
 | GET    | /v2.1/{tenant}/flavors/detail | List Flavors Details | Done |
 | GET    | /v2.1/{tenant}/flavors/{flavor} | Show Flavor Details | Done |
 | GET    | /v2.1/flavors/{flavor}/servers/detail | List Servers Detail of Flavor | Done |
-
+| DELETE | /v2.1/​{tenant}​/flavors/​{flavor}​ | Delete flavor | Pending |
 
 ## Nodes
 
