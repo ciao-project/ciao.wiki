@@ -112,6 +112,39 @@ Below you will find the definition for CIAO's Compute API requests
 | GET    | /v2.1/​{tenant}​/servers/​{server}​/os-instance-actions/​{request}​ | Show server action details | Pending |
 
 
+### Server Port Interfaces
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant}​/servers/​{server}​/os-interface | Create interface | Pending |
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-interface | List port interfaces | Pending |
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-interface/​{port_id}​ | Show port interface details | Pending |
+| DELETE | /v2.1/​{tenant}​/servers/​{server}​/os-interface/​{port_id}​ | Detach interface | Pending |
+
+
+### Servers Password
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-server-password | Show server password | Pending |
+| DELETE | /v2.1/​{tenant}​/servers/​{server}​/os-server-password | Clear admin password | Pending |
+
+
+### Servers virtual interfaces
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-virtual-interfaces | List virtual interfaces | Pending |
+
+### Servers with Volume Attachments
+### Servers virtual interfaces
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant}​/servers/​{server}​/os-volume_attachments | Attach volume to server | Pending |
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-volume_attachments | List volume attachments | Pending |
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-volume_attachments | Show volume attachment details | Pending |
+| DELETE | /v2.1/​{tenant}​/servers/​{server}​/os-volume_attachments | Detach volume | Pending |
+
+
 
 ## Flavors
 
