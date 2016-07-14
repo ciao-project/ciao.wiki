@@ -224,6 +224,34 @@ Below you will find the definition for CIAO's Compute API requests
 | DELETE | /v2.1/​{tenant}​/os-agents | Delete agent build | Pending |
 | PUT    | /v2.1/​{tenant}​/os-agents/​{agent_build}​ | Update agent build | Pending |
 
+
+## Host Aggregates
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant}​/os-aggregates | Create aggregate | Pending |
+| GET    | /v2.1/​{tenant}​/os-aggregates | List aggregates | Pending |
+| GET    | /v2.1/​{tenant}​/os-aggregates/​{aggregate}​ | Show aggregate details | Pending |
+| DELETE | /v2.1/​{tenant}​/os-aggregates/​{aggregate}​ | Delete aggregate|  Pending |
+| PUT    | /v2.1/​{tenant}​/os-aggregates/​{aggregate}​ | Update aggregate | Pending |
+| POST   | /v2.1/​{tenant}​/os-aggregates/​{aggregate}​/action | Add host | Pending |
+| POST   | /v2.1/​{tenant}​/os-aggregates/​{aggregate}​/action | Create or update aggregate metadata | Pending |
+| POST   | /v2.1/​{tenant}​/os-aggregates/​{aggregate}​/action | Remove host | Pending |
+
+
+## Assisted Volume Snapshots
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant}​/os-assisted-volume-snapshots | Create assisted volume snapshots | Pending |
+| DELETE | /v2.1/​{tenant}​/os-assisted-volume-snapshots/​{snapshot}​ | Delete assisted volume snapshot | Pending |
+
+## Availability Zones
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/os-availability-zone | Get availability zone information | Pending |
+| GET    | /v2.1/​{tenant}​/os-availability-zone/detail | Get detailed availability zone information | Pending |
+
 ## Nodes
 
 | Method | Request        | Action       | Status |
@@ -232,6 +260,16 @@ Below you will find the definition for CIAO's Compute API requests
 | GET    | /v2.1/nodes/summary | List Nodes Summary | Done |
 | GET    | /v2.1/nodes/{node}/servers/detail | List Servers in Node | Done |
 
+
+## Bare Metal Nodes
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant}​/servers/​{server}​/os-baremetal-nodes | Add bare metal node | Pending |
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-baremetal-nodes | List bare metal nodes | Pending |
+| POST   | /v2.1/​{tenant}​/servers/​{server}​/os-baremetal-nodes/action | Add interface to bare metal node | Pending |
+| POST   | /v2.1/​{tenant}​/servers/​{server}​/os-baremetal-nodes/action | Delete interface from bare metal node | Pending |
+| GET    | /v2.1/​{tenant}​/servers/​{server}​/os-baremetal-nodes/​{node}​ | Show bare metal node details | Pending |
+| DELETE | /v2.1/​{tenant}​/servers/​{server}​/os-baremetal-nodes/​{node}​ | Delete bare metal node | Pending |
 
 ## CNCIs
 
