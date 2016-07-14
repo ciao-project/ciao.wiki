@@ -271,6 +271,31 @@ Below you will find the definition for CIAO's Compute API requests
 | GET    | /v2.1/​{tenant}​/servers/​{server}​/os-baremetal-nodes/​{node}​ | Show bare metal node details | Pending |
 | DELETE | /v2.1/​{tenant}​/servers/​{server}​/os-baremetal-nodes/​{node}​ | Delete bare metal node | Pending |
 
+## Cells
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant}​/os-cells | List cells | Pending |
+| GET    | /v2.1/​{tenant}​/os-cells | List cells with details | Pending |
+| GET    | /v2.1/​{tenant}​/os-cells/​{cell}​ | Show cell data | Pending |
+| GET    |/v2.1/​{tenant}​/os-cells/​{cell}​/capacities | Show cell capacities | Pending |
+
+## Root Certificates
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| POST   | /v2.1/​{tenant_id}​/os-certificates | Create certificate | Pending |
+| GET    | /v2.1/​{tenant_id}​/os-certificates/​{certificate_id}​ | Show certificate details | Pending |
+
+## Cloudpipe
+
+| Method | Request        | Action       | Status |
+|--------|----------------|--------------|--------|
+| GET    | /v2.1/​{tenant_id}​/os-cloudpipe | List cloudpipes | Pending |
+| POST   | /v2.1/​{tenant_id}​/os-cloudpipe | Create cloudpipe | Pending |
+| POST   | /v2.1/​{tenant_id}​/os-cloudpipe/configure-project | Update cloudpipe | Pending |
+
+
 ## CNCIs
 
 | Method | Request        | Action       | Status |
