@@ -15,13 +15,6 @@
       * https://github.com/01org/ciao/issues/104
       * https://github.com/01org/ciao/issues/235
 
-
-##Minutes
-
-###Full IRC Log
-
-
-
 ##Minutes
 =====================
 #ciao-project Meeting
