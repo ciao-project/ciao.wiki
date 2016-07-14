@@ -3,6 +3,7 @@
 Every week at 9am PST on freenode:#ciao-project.  Meetings will follow a loose [template agenda](https://github.com/01org/ciao/wiki/Meetings-Weekly-Agenda-Template) which should be refined ahead of the specific meeting.
 
 * 2016
+ * [[Weekly-Meeting-2016-07-14]]
  * [[Weekly-Meeting-2016-07-07]]
  * [[Weekly-Meeting-2016-06-30]]
  * [[Weekly-Meeting-2016-06-23]]
