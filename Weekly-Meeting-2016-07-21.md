@@ -8,6 +8,6 @@
       * https://github.com/01org/ciao/issues/267
       * https://github.com/01org/ciao/issues/17
       * https://github.com/01org/ciao/issues/16
-    * P3-https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3AP3
+    * P3- no change
  * scrub
  * update/assign
