@@ -46,17 +46,9 @@ This is harder to implement than attachment of a volume ahead of workload launch
 
 The easiest way to get going with ceph is to run a ceph cluster in a container on your dev box.
 
-* Start the docker ceph/demo image
-Run
-```
-docker run -d --net=host -v /etc/ceph:/etc/ceph -e MON_IP=10.0.1.4 -e CEPH_PUBLIC_NETWORK=10.0.1.0/24 ceph/demo
-```
-If your IP address changes, you need to delete /etc/ceph before restarting the container.
+* Start the docker ceph/demo image: Run ```docker run -d --net=host -v /etc/ceph:/etc/ceph -e MON_IP=10.0.1.4 -e CEPH_PUBLIC_NETWORK=10.0.1.0/24 ceph/demo```.  If your IP address changes, you need to delete /etc/ceph before restarting the container.
 
-* Add a ciao user
-Run
-```
-ceph auth get-or-create client.ciao -o /etc/ceph/ceph.client.ciao.keyring mon 'allow *' osd 'allow *' mds 'allow'
-```
+* Add a ciao user: Run ```ceph auth get-or-create client.ciao -o /etc/ceph/ceph.client.ciao.keyring mon 'allow *' osd 'allow *' mds 'allow'```
+
 * Configure the block driver to use the location of the ceph keyring and ID.
 * Controller and launcher will need to pass this information to the block driver at init time.
