@@ -77,8 +77,8 @@ Meeting ended at 16:54:08 UTC.
 
 Action Items
 ------------
-* leoswaldo will update the API wiki with API's not implemented
-* obedmr and leoswaldo will put together the list of candidate APIs for
+* [donel eoswaldo will update the API wiki with API's not implemented
+* [wip] obedmr and leoswaldo will put together the list of candidate APIs for
   heat for the team
 * leoswaldo will investigate automation using swagger and godoc
 * leoswaldo will update the API docs on the wiki to two sections: ciao
