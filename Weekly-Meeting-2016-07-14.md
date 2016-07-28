@@ -83,9 +83,9 @@ Action Items
 * leoswaldo will investigate automation using swagger and godoc
 * leoswaldo will update the API docs on the wiki to two sections: ciao
   apis and nova apis
-* tcpepper and markus_ will update issue 343 with suggested solutions
-* team to scrub P3's
-* tcpepper update issue 104 to sprint 3
+* tcpepper and markus_ will update issue 343 with suggested solutions [done]
+* team to scrub P3's [done]
+* tcpepper update issue 104 to sprint 3 [done]
 
 
 
