@@ -7,3 +7,4 @@
     * P3-https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3AP3
  * scrub
  * update/assign
+* prior meeting actions (5 minutes): check prior meetings' minutes ACTION items from minutes for progress and resolution
