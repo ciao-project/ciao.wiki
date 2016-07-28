@@ -1,4 +1,4 @@
-# Storage Use Cases
+# Potential Storage Use Cases
 
 1. User creates volume ahead and attach at launch
 2. User creates volume ahead and attaches later
@@ -12,7 +12,7 @@ Initial implementation will utilize ceph.  ISCSI will be supported later.
 
 - - -
 
-# Supported Use Cases / Usage Flows
+# Initially Supported Use Cases / Usage Flows
 ## Attach pre-created volume at launch
 
 Expectation is this should be easy to implement and will follow easily after the next case.  The implementation will include changes to:
@@ -42,7 +42,7 @@ This is harder to implement than attachment of a volume ahead of workload launch
 
 - - -
 
-# setup of your dev environment for ceph
+# Setup of Your Dev Environment for ceph
 
 The easiest way to get going with ceph is to run a ceph cluster in a container on your dev box.
 
