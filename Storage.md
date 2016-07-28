@@ -50,5 +50,6 @@ The easiest way to get going with ceph is to run a ceph cluster in a container o
 
 * Add a ciao user: Run ```ceph auth get-or-create client.ciao -o /etc/ceph/ceph.client.ciao.keyring mon 'allow *' osd 'allow *' mds 'allow'```
 
-* Configure the block driver to use the location of the ceph keyring and ID.
-* Controller and launcher will need to pass this information to the block driver at init time.
+Ciao specific ceph configuration (to be implemented):
+* Configure the ciao-storage block driver to use the location of the ceph keyring and ID.
+* Controller and launcher will need to pass this information to the ciao-storage block driver at init time.
