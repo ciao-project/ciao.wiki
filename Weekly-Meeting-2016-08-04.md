@@ -15,7 +15,7 @@
  * update/assign
 * prior meeting actions (5 minutes):
   * erick0zcr: write up distro packaging needs [done]
-  * fuentess: test plan for volume attach/detach to/from running VM workload
+  * fuentess: test plan for volume attach/detach to/from running VM workload [will open an issue and document plan in it]
   * kristenc: ceph cluster setup [planned for late next week]
   * kristenc: hardware order status [trending late]
 
