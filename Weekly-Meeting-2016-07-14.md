@@ -80,7 +80,7 @@ Action Items
 * [done] leoswaldo will update the API wiki with API's not implemented
 * [wip] obedmr and leoswaldo will put together the list of candidate APIs for
   heat for the team
-* [wip] leoswaldo will investigate automation using swagger and godoc
+* [done] leoswaldo will investigate automation using swagger and godoc
 * leoswaldo will update the API docs on the wiki to two sections: ciao
   apis and nova apis
 * tcpepper and markus_ will update issue 343 with suggested solutions [done]
