@@ -52,13 +52,13 @@ Meeting ended at 16:59:07 UTC.
 
 Action Items
 ------------
-* erick0zcr to write up what is needed to provide distro packages.
+* erick0zcr to write up what is needed to provide distro packages [done]
 * fuentess consider planning how to test volume attach/detach of volume
-  to/from running workload
+  to/from running workload [wip]
 * fuentess consider first the VM use case, later containers /
-  clear-containers / bare metal
-* prior to face to face, kristenc to set up real ceph cluster
-* kristenc ask ahkok for delivery details on hardware order
+  clear-containers / bare metal [wip]
+* prior to face to face, kristenc to set up real ceph cluster [done]
+* kristenc ask ahkok for delivery details on hardware order [done]
 
 
 
