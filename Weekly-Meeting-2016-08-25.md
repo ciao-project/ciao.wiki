@@ -17,5 +17,3 @@
     * William Douglas (wdouglas/bryteise): storage cluster config frame extension
     * Alberto Murillo (albertom): ansible scripting updates
     * ??? (need a focal point): in git readme / doc.go, in github wiki, and on clearlinux.org documentation updates
-* new topics (10 minutes):
- * Marcos Simental (mrkz): HA/failover discussion and backing store for configuration
