@@ -68,7 +68,7 @@ Action Items, by person
 -----------------------
 * _erick0zcr
   * _erick0zcr needs to add all ciao dependencies to the packages
-    metadata.
+    metadata. [wip / n/a?]
 * **UNASSIGNED**
   * (none)
 
