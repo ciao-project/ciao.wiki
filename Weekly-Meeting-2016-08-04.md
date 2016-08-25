@@ -85,21 +85,21 @@ Meeting ended at 17:09:29 UTC.
 
 Action Items
 ------------
-* obedmr to present ansible/docker during the f2f week.
+* obedmr to present ansible/docker during the f2f week. [done]
 * obedmr to add some github wiki pages documenting the design and usage
-  of ansible deployment for ciao.
-* leoswaldo to improve swagger on its own fork and try to push upstream
-* ciao to use leoswaldo's swagger fork until PRs get merged.
-* sameo to push PR #425 and fix all possible config files out there.
-* sameo drop an email to the mailing list when merged
-* mrkz to continue working on PR #425 and check for duplicated entry
+  of ansible deployment for ciao. [done]
+* leoswaldo to improve swagger on its own fork and try to push upstream [wip]
+* ciao to use leoswaldo's swagger fork until PRs get merged. [wip]
+* sameo to push PR #425 and fix all possible config files out there. [done]
+* sameo drop an email to the mailing list when merged [done]
+* mrkz to continue working on PR #425 and check for duplicated entry [done]
 * mrkz to add the subnet slices comparison routine to the networking
-  package.
+  package. [done]
 * any failing travis test, please copy/paste the failure details into
-  Issue 434
+  Issue 434 [done]
 * tcpepper to notify mailing list about short term ask for reporting
-  travis failures.
-* tcpepper to try running travis on a 2 weeks old ciao
+  travis failures. [done]
+* tcpepper to try running travis on a 2 weeks old ciao [done]
 
 
 
