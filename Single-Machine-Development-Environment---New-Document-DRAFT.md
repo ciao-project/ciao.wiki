@@ -1,4 +1,4 @@
-# Ciao VM/Machine Based Development and Test Environment
+# Ciao Single Machine Development and Test Environment
 
 Developing cluster software is complicated if you have to actually run a whole cluster on a set of physical machines.  This begs for an development environment that is self contained and can be run without any setup.  This page documents a way to set up an entire Ciao cluster inside a single machine.  This cluster-in-an-machine mode is ideal for developers that desire the ability to build Ciao from sources, make changes and perform quick end to functional testing without requiring multiple machines/VM's or the need to create a custom networking environment or maintaining a bevy of physical machines and a physical network.
 
@@ -12,13 +12,15 @@ In this case Ciao is configured in a special all in one development mode where a
       5. WebUI
       6. Mock Openstack Services
       7. Machine Local DHCP Server
+      ...
 
-So the Appliance is also the CN, NN, Controller, WebUI and Scheduler (and hosts other openstack and dhcp services)
+So the machine acts as the CN, NN, Controller, WebUI and Scheduler (and hosts other openstack and dhcp services)
 
 ## Overview
+
 When the system is functioning the overall setup manifests as follows
 
-As you can see below the CNCI VM's will end up on the same network as the appliance. The Tenant VM's are invisible to the network. 
+As you can see below the Cluster runs on a isolated virtual network resident on the host. Hence the cluster is invisible outside the host and completely self contained.
 
 ```
 
@@ -46,6 +48,7 @@ As you can see below the CNCI VM's will end up on the same network as the applia
                 |                                                                                     |
                   ____________________________________________________________________________________|
 
+                                                    Development Machine
 
 ```
 
@@ -61,6 +64,7 @@ Install latest docker for your distribution based on the instructions from Docke
 ### Install ciao dependencies
 
 Install the following packages which are required
+
       1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
       2. xorriso, to create ISO images for cloudinit
       3. fuser, part of most distro's psmisc package
@@ -87,7 +91,7 @@ go install -v --tags 'debug' ./...
 
 You should see no errors.
 
-### Verify the ciao is fully functional 
+### Verify that Ciao is fully functional 
 
 - You can now quickly verify that all aspects of Ciao including
    - VM Launch
@@ -100,84 +104,27 @@ You should see no errors.
 
 ```
 cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
+#Cleanup any previous setup
+./cleanup.sh
+#Perform a full cluster test
 ./setup.sh
 ```
 
-The output of the scripts will show
-- Instances created
-- Network traffic between containers
-- ssh reach ability into VMs
-- network connectivity between containers
+The script will
+- Create multiple Instances of Tenant VMs and Containers
+- Test network connectivity between containers
+- Test for ssh reach ability into VMs
+- Test for network connectivity between containers
+- Delete all the VM's and Container that were created
 
-# Manual Verification
+If the script reports success, it indicates to the developer that any changes made have not broken any functionality across all the Ciao components.
 
-Alternately the steps can be performed manually
+As the end script leaves behind a virtual cluster which the user can then continue to use the virtual cluster to perform any additional manual tests.
 
-- Generate single machine certs
-```
-cd ~
-mkdir local
-cd ~/local
-ciao-cert -server -role scheduler -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify 
-ciao-cert -role cnciagent -server-cert ./cert-Scheduler-ciao-allinone.pem -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify 
-ciao-cert -role controller -server-cert ./cert-Scheduler-ciao-allinone.pem -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify 
-ciao-cert -role agent,netagent -server-cert ./cert-Scheduler-ciao-allinone.pem -email=ciao-devel@lists.clearlinux.org -organization=Intel -host=ciao-allinone -verify
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout controller_key.pem -out controller_cert.pem
+To cleanup and tear down the cluster 
 
 ```
-
-- Generate a CNCI VM based on these certs as follows
+cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
+#Cleanup any previous setup
+./cleanup.sh
 ```
-cd ~/local
-$GOPATH/src/github.com/01org/ciao/networking/ciao-cnci-agent/scripts/generate_cnci_cloud_image.sh -c . -i -d clear-8260-ciao-networking.img
-qemu-img convert -f raw -O qcow2 clear-8260-ciao-networking.img clear-8260-ciao-networking.qcow
-mkdir -p /var/lib/ciao/images
-sudo cp clear-8260-ciao-networking.qcow /var/lib/ciao/images
-cd /var/lib/ciao/images
-sudo ln -sf clear-8260-ciao-networking.qcow 4e16e743-265a-4bf2-9fd1-57ada0b28904
-```
-
-- Obtain the clear cloud image for the workload
-```
-LATEST=$(curl https://download.clearlinux.org/latest)
-curl -O https://download.clearlinux.org/image/clear-${LATEST}-cloud.img.xz
-xz -T0 --decompress clear-${LATEST}-cloud.img.xz
-ln -s clear-${LATEST}-cloud.img df3768da-31f5-4ba6-82f0-127a1a705169
-```
-
-
-- Now kick off the scheduler, launcher and controller (here the compute net is the VM's virtual network subnet, 192.168.12.0/24). 
-
-```
-cd $GOPATH/bin
-
-sudo -E ./ciao-scheduler --cacert=~/local/CAcert-ciao-allinone.pem --cert=~/local/cert-Scheduler-ciao-allinone.pem --heartbeat --alsologtostderr -v 3
-
-sudo ./ciao-launcher --cacert=~/local/CAcert-ciao-allinone.pem --cert=~/local/cert-CNAgent-NetworkingAgent-ciao-allinone.pem --network=dual --compute-net 192.168.12.0/24 --mgmt-net 192.168.12.0/24 --alsologtostderr -v 3 --disk-limit=false
-
-sudo ./ciao-controller --cacert=~/local/CAcert-ciao-allinone.pem --cert=~/local/cert-Controller-ciao-allinone.pem --single --username=csr --password=hello --httpskey=./controller_key.pem --httpscert=./controller_cert.pem -v 3 -alsologtostderr
-
-```
-
-- Check the ciao-controller output/logs to determine the URI for the mock keystone
-
-```
-cat /var/lib/ciao/logs/controller/ciao-controller.ERROR
-...
-E0526 11:15:58.118249    5543 main.go:123] ========================
-E0526 11:15:58.118750    5543 main.go:124] Identity URL: http://127.0.0.1:44822
-E0526 11:15:58.118774    5543 main.go:125] Please
-E0526 11:15:58.118785    5543 main.go:126] export CIAO_IDENTITY=http://127.0.0.1:44822
-E0526 11:15:58.118801    5543 main.go:127] ========================
-
-```
-- Setup your environment variables for the ciao-cli with the single machine specific values and the identity information from the log file
-
-```
-export CIAO_CONTROLLER=ciao-allinone
-export CIAO_USERNAME=admin
-export CIAO_PASSWORD=giveciaoatry
-export CIAO_IDENTITY=http://127.0.0.1:44822
-```
-
-- Instances can now be launched using the ciao-cli
