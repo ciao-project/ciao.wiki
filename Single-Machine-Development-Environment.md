@@ -97,15 +97,7 @@ You should see no errors.
 
 ## Verify that Ciao is fully functional 
 
-- You can now quickly verify that all aspects of Ciao including
-   - VM Launch
-   - Container Launch
-   - Networking 
-
-   This verification can be done using the script described below.
-
-# Automated Verification
-
+You can now quickly verify that all aspects of Ciao including VM launch, container launch, and networking.  TO do this simply run the following:
 ```
 cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
 #Cleanup any previous setup
@@ -114,7 +106,7 @@ cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
 ./setup.sh
 ```
 
-The script will
+The ```setup.sh``` script will:
 - Create multiple Instances of Tenant VMs and Containers
 - Test network connectivity between containers
 - Test for ssh reach ability into VMs
@@ -123,10 +115,15 @@ The script will
 
 If the script reports success, it indicates to the developer that any changes made have not broken any functionality across all the Ciao components.
 
-As the end script leaves behind a virtual cluster which the user can then continue to use the virtual cluster to perform any additional manual tests.
+Meeting the goal originally outlined at the top of the page, build/setup/running your cluster all-in-one all transpires quickly and easily from the single script.  The time needed for ./setup.sh to build ciao from source, configure it components into a virtual cluster, then launch and teardown containers and VMs is on the order of one minute total elapsed time.
 
-To cleanup and tear down the cluster 
+## Ongoing Usage
 
+At the end, the ```setup.sh``` script leaves behind a virtual cluster which the user can then continue to use.  Ie: the virtual cluster can also be used to perform additional manual tests in addition to those automated in the script.
+
+## Cleanup / Teardown
+
+To cleanup and tear down the cluster:
 ```
 cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
 #Cleanup any previous setup
