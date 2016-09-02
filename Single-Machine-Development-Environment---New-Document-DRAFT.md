@@ -58,24 +58,23 @@ As you can see below the Cluster runs on a isolated virtual network resident on 
 
 ## Install Go
 Install the latest release of go for your distribution
-[Installing Go](https://golang.org/doc/install)
+[Installing Go](https://golang.org/doc/install).
 
 ## Install Docker
 Install latest docker for your distribution based on the instructions from Docker
-[Installing Docker](https://docs.docker.com/engine/installation/)
+[Installing Docker](https://docs.docker.com/engine/installation/).
 
 
 ## Install ciao dependencies
 
-Install the following packages which are required
-
+Install the following packages which are required:
       1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
       2. xorriso, to create ISO images for cloudinit
       3. fuser, part of most distro's psmisc package
       4. gcc, required to build some of the ciao dependencies
       5. dnsmasq, required to setup a test DHCP server
 
-On clearlinux all of these dependencies can be satisfied by installing the following bundles
+On clearlinux all of these dependencies can be satisfied by installing the following bundles:
 ```
 swupd bundle-add cloud-control go-basic os-core-dev kvm-host
 ```
