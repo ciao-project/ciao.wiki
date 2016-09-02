@@ -60,12 +60,12 @@ As you can see below the Cluster runs on a isolated virtual network resident on 
 Install the latest release of go for your distribution
 [Installing Go](https://golang.org/doc/install)
 
-### Install Docker
+## Install Docker
 Install latest docker for your distribution based on the instructions from Docker
 [Installing Docker](https://docs.docker.com/engine/installation/)
 
 
-### Install ciao dependencies
+## Install ciao dependencies
 
 Install the following packages which are required
 
@@ -79,11 +79,11 @@ On clearlinux all of these dependencies can be satisfied by installing the follo
 ```
 swupd bundle-add cloud-control go-basic os-core-dev kvm-host
 ```
-### Setup password less sudo
+## Setup password less sudo
 
 Setup passwordless sudo for the user
 
-### Download and build the sources
+## Download and build the sources
 
 Download ciao sources 
 ```
@@ -95,7 +95,7 @@ go install -v --tags 'debug' ./...
 
 You should see no errors.
 
-### Verify that Ciao is fully functional 
+## Verify that Ciao is fully functional 
 
 - You can now quickly verify that all aspects of Ciao including
    - VM Launch
