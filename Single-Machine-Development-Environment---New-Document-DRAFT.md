@@ -14,7 +14,7 @@ In this case Ciao is configured in a special all in one development mode where c
       7. Machine Local DHCP Server
       ...
 
-So the machine acts as the CN, NN, Controller, WebUI and Scheduler (and hosts other openstack and dhcp services)
+The one machine acts as the ciao compute node, network node, ciao-controller, ciao-scheduler and also hosts the ciao-webui as well as other openstack and dhcp services.
 
 ## Overview
 
