@@ -81,11 +81,11 @@ swupd bundle-add cloud-control go-basic os-core-dev kvm-host
 ```
 ## Setup password less sudo
 
-Setup passwordless sudo for the user
+Setup passwordless sudo for the user who will be running the script below.
 
 ## Download and build the sources
 
-Download ciao sources 
+Download ciao sources: 
 ```
 cd $GOPATH/src
 go get -v -u github.com/01org/ciao/...
