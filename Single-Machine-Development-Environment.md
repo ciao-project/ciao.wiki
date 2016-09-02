@@ -68,6 +68,7 @@ Install latest docker for your distribution based on the instructions from Docke
 ## Install ciao dependencies
 
 Install the following packages which are required:
+
       1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
       2. xorriso, to create ISO images for cloudinit
       3. fuser, part of most distro's psmisc package
