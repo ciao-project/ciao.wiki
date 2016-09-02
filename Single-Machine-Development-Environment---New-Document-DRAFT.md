@@ -18,7 +18,7 @@ The one machine acts as the ciao compute node, network node, ciao-controller, ci
 
 ## Overview
 
-When the system is functioning the overall setup manifests as follows
+When the system is functioning the overall setup manifests as follows:
 
 As you can see below the Cluster runs on a isolated virtual network resident on the host. Hence the cluster is invisible outside the host and completely self contained.
 
