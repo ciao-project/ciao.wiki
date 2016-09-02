@@ -4,7 +4,7 @@ Developing cluster software is complicated if you must actually run a whole clus
 
 In this case Ciao is configured in a special all in one development mode where cluster nodes have dual roles (i.e launcher can be a Network Node and a Compute Node at the same time)
 
-# Components running on the Machine
+## Components running on the Machine
       1. Controller 	
       2. Scheduler 	
       3. Compute+Network Node Agent (i.e. CN + NN Launcher)
@@ -16,7 +16,7 @@ In this case Ciao is configured in a special all in one development mode where c
 
 The one machine acts as the ciao compute node, network node, ciao-controller, ciao-scheduler and also hosts the ciao-webui as well as other openstack and dhcp services.
 
-## Overview
+## Graphical Overview
 
 When the system is functioning the overall setup manifests as follows:
 
@@ -52,7 +52,11 @@ As you can see below the Cluster runs on a isolated virtual network resident on 
 
 ```
 
-### Install Go
+----
+
+# Getting Started
+
+## Install Go
 Install the latest release of go for your distribution
 [Installing Go](https://golang.org/doc/install)
 
