@@ -119,7 +119,7 @@ Install the following packages which are required
 
 On clear all of these dependencies can be satified by installing the following bundles
 ```
-swupd bundle-add cloud-control go-basic os-core-dev
+swupd bundle-add cloud-control go-basic os-core-dev kvm-host
 ```
 ### Setup password less sudo
 
