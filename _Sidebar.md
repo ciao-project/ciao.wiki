@@ -6,6 +6,7 @@
 * [[Release Process]]
 * [[QA]]
 * [[Vendoring FAQ]]
+* [Single Machine Development and Test Enviornment](https://github.com/01org/ciao/wiki/Single-Machine-Development-Environment)
 
 **Architecture**
 * [[Storage]]
