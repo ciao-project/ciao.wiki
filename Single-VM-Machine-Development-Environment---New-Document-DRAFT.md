@@ -1,37 +1,19 @@
 # Ciao VM/Machine Based Development and Test Environment
 
-Developing cluster software is complicated if you have to actually run a whole cluster on a set of physical machines.  This begs for an development environment that is totally virtual.  This page documents a way to set up an entire Ciao cluster inside a single virtual machine.  This cluster-in-an-appliance mode is ideal for developers that desire the ability to build Ciao from sources, make changes and perform quick end to functional testing without requiring multiple machine VM's or the need to create a custom networking environment or maintaining a bevy of physical machines and a physical network.
+Developing cluster software is complicated if you have to actually run a whole cluster on a set of physical machines.  This begs for an development environment that is self contained and can be run without any setup.  This page documents a way to set up an entire Ciao cluster inside a single machine.  This cluster-in-an-machine mode is ideal for developers that desire the ability to build Ciao from sources, make changes and perform quick end to functional testing without requiring multiple machines/VM's or the need to create a custom networking environment or maintaining a bevy of physical machines and a physical network.
 
 In this case Ciao is configured in a special all in one development mode where a node has dual role (i.e launcher can be a Network Node and a Compute Node at the same time)
 
-# High Level Overview
-
-## Test Software Appliance
-- A VM running running on a NATed Virtual network (recommended)
-OR
-- A physical machine.
-
-This setup can also be run on a single physical machine if desired. However this is not recommended as the ciao virtual cluster will send out DHCP requests (on behalf of the CNCIs) to the DHCP server  that services the physical network. However if that is not an issue (or you are running your own DHCP server), then the physical machine will give higher performance.
-
-### Requirements on the Appliance
-* 1.5 GB of RAM (for now)
-* 32GB of Disk Space
-* VT-x and other Host CPU capabilities present on the host CPU (and exposed to the VM)
-  * VM scenario: NATed Virtual Network  
-  * Physical machine scenario: on a physical network with a DHCP server capable of serving multiple IPs on the same network port
-
-This [NATed Virtual Network](http://libvirt.org/formatnetwork.html#examplesNAT) network configuration is available by default using virt-manager or virsh on most linux distributions.
-
-
-### Components running on the Appliance
+# Components running on the Machine
       1. Controller 	
       2. Scheduler 	
       3. Compute+Network Node Agent (i.e. CN + NN Launcher)
       4. Workloads (Containers and VMs)
       5. WebUI
       6. Mock Openstack Services
+      7. Machine Local DHCP Server
 
-So the Appliance is also the CN, NN, Controller, WebUI and Scheduler (and hosts other openstack services)
+So the Appliance is also the CN, NN, Controller, WebUI and Scheduler (and hosts other openstack and dhcp services)
 
 ## Overview
 When the system is functioning the overall setup manifests as follows
@@ -44,55 +26,28 @@ As you can see below the CNCI VM's will end up on the same network as the applia
                 |                                                                                     |
                 |                                                                                     |
                 |                                                                                     |
-                |                                   [Tenant VMs]                         [CNCI VMs]   |
-                |                                                                           ||        |
-                |                                                                           ||        |
-                |                                                                           ||        |
-                |                                                                           ||        |
-                |    [scheduler]  [controller] [keystone] [CN+NN Launcher]                  ||        |
-                  __________________________________________________________________________||________|
-                                                              ||                            ||
-                                                              ||                            ||
-           ------------------------------------------------------------------------------------------------
-                                                  Host NATed Virtual Network (Or physical network)
+                |                                                        [Tenant VMs]    [CNCI VMs]   |
+                |                                                           |  |  |         ||        |
+                |                                           Tenant Bridges ----------       ||        |
+                |                                                                 |         ||        |
+                |                                                                 |         ||        |
+                |    [scheduler]  [controller] [keystone] [CN+NN Launcher]        |         ||        |
+                |          ||        ||          ||           ||                  |         ||        |
+                |          ||        ||          ||           ||                  |         ||        |
+                |          ||        ||          ||           ||                  |         ||        |
+                |          ||        ||          ||           ||                  |         ||        |
+                |          ||        ||          ||           ||                  |         ||        |
+                |          ||        ||          ||           ||      [DHCP/DNS   |         ||        |
+                |          ||        ||          ||           ||        Server]   |         ||        |
+                |          ||        ||          ||           ||           ||     |         ||        |
+                |      --------------------------------------------------------------------------     |                            
+                |                      Host Local Network Bridge (macvlan - eth10)                    |
+                |                                                                                     |
+                |                                                                                     |
+                  ____________________________________________________________________________________|
+
 
 ```
-
-
-## Setup
-
-- Create a VM with hostname **ciao-allinone** running on a NATed setup (virtual network 192.168.12.0/24)
-- Ensure that VT-x and all other host CPU capabilities are exposed to the VM
-```
-virsh list --all
-virsh edit <vmname>
-```
-
-Set the CPU mode to
-```
-<cpu mode='host-passthrough'>
-</cpu>
-```
-With this setting, the CPU visible to the guest will be exactly the same as the host CPU, including e.g. virtualization capabilities. Without this you can not do nested virtualization, and this is exactly what this single VM does when launching instances on a VM.
-
-On **Fedora**, nested vitualization is disabled by default. So before going any further you'll have to enable this feature:
-
-1. `rmmod kvm_intel` or `rmmod kvm_amd`
-2. Edit `/etc/modprobe.d/kvm.conf` to enable nested virtualization. `/etc/modprobe.d/kvm.conf` should look like this:
-   ```
-   ###
-   ### This configuration file was provided by the qemu package.
-   ### Feel free to update as needed.
-   ###
-
-   ###
-   ### Set these options to enable nested virtualization
-   ###
-
-   options kvm_intel nested=1
-   options kvm_amd nested=1
-   ```
-3. `modprobe kvm_intel` or `modprobe kvm_amd`
 
 ### Install Go
 Install the latest release of go for your distribution
@@ -106,18 +61,13 @@ Install latest docker for your distribution based on the instructions from Docke
 ### Install ciao dependencies
 
 Install the following packages which are required
-
-
-
       1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
       2. xorriso, to create ISO images for cloudinit
       3. fuser, part of most distro's psmisc package
       4. gcc, required to build some of the ciao dependencies
       5. dnsmasq, required to setup a test DHCP server
 
-
-
-On clear all of these dependencies can be satified by installing the following bundles
+On clearlinux all of these dependencies can be satisfied by installing the following bundles
 ```
 swupd bundle-add cloud-control go-basic os-core-dev kvm-host
 ```
@@ -146,11 +96,7 @@ You should see no errors.
 
    This verification can be done using the script described below or by following the step by step instructions.
 
-
-#### Automated Verification
-
-The steps below can also be performed in a fully automated manner by using 
-the developer CI test script
+# Automated Verification
 
 ```
 cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
@@ -163,7 +109,7 @@ The output of the scripts will show
 - ssh reach ability into VMs
 - network connectivity between containers
 
-#### Manual Verification
+# Manual Verification
 
 Alternately the steps can be performed manually
 
