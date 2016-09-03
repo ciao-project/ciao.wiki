@@ -20,35 +20,37 @@ The one machine acts as the ciao compute node, network node, ciao-controller, ci
 
 When the system is functioning the overall setup manifests as follows:
 
-As you can see below the Cluster runs on a isolated virtual network resident on the host. Hence the cluster is invisible outside the host and completely self contained.
+As you can see below the Cluster runs on a isolated virtual network resident on the host. 
+Hence the cluster is invisible outside the host and completely self contained.
 
 ```
 
-                _____________________________________________________________________________________
-                |                                                                                     |
-                |                                                                                     |
-                |                                                                                     |
-                |                                                        [Tenant VMs]    [CNCI VMs]   |
-                |                                                           |  |  |         ||        |
-                |                                           Tenant Bridges ----------       ||        |
-                |                                                                 |         ||        |
-                |                                                                 |         ||        |
-                |    [scheduler]  [controller] [keystone] [CN+NN Launcher]        |         ||        |
-                |          ||        ||          ||           ||                  |         ||        |
-                |          ||        ||          ||           ||                  |         ||        |
-                |          ||        ||          ||           ||                  |         ||        |
-                |          ||        ||          ||           ||                  |         ||        |
-                |          ||        ||          ||           ||                  |         ||        |
-                |          ||        ||          ||           ||      [DHCP/DNS   |         ||        |
-                |          ||        ||          ||           ||        Server]   |         ||        |
-                |          ||        ||          ||           ||           ||     |         ||        |
-                |      --------------------------------------------------------------------------     |                            
-                |                      Host Local Network Bridge (macvlan - eth10)                    |
-                |                                                                                     |
-                |                                                                                     |
-                  ____________________________________________________________________________________|
+   _____________________________________________________________________________________
+  |                                                                                     |
+  |                                                                                     |
+  |                                                                                     |
+  |                                                        [Tenant VMs]    [CNCI VMs]   |
+  |                                                           |  |  |         ||        |
+  |                                           Tenant Bridges ----------       ||        |
+  |                                                                 |         ||        |
+  |                                                                 |         ||        |
+  |    [scheduler]  [controller] [keystone] [CN+NN Launcher]        |         ||        |
+  |          ||        ||          ||           ||                  |         ||        |
+  |          ||        ||          ||           ||                  |         ||        |
+  |          ||        ||          ||           ||                  |         ||        |
+  |          ||        ||          ||           ||                  |         ||        |
+  |          ||        ||          ||           ||                  |         ||        |
+  |          ||        ||          ||           ||      [DHCP/DNS   |         ||        |
+  |          ||        ||          ||           ||        Server]   |         ||        |
+  |          ||        ||          ||           ||           ||     |         ||        |
+  |      --------------------------------------------------------------------------     |                            
+  |                      Host Local Network Bridge (macvlan - eth10)                    |
+  |                                                                                     |
+  |
+  |                                                                                     |
+  | ____________________________________________________________________________________|
 
-                                                    Development Machine
+                                Development Machine
 
 ```
 
