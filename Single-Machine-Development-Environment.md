@@ -112,7 +112,6 @@ The ```setup.sh``` script will:
 - Create multiple Instances of Tenant VMs and Containers
 - Test network connectivity between containers
 - Test for ssh reach ability into VMs
-- Test for network connectivity between containers
 - Delete all the VM's and Container that were created
 
 If the script reports success, it indicates to the developer that any changes made have not broken any functionality across all the Ciao components.
