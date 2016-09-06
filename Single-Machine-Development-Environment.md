@@ -132,4 +132,4 @@ cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
 ```
 
 ## Known Issues
-- Does not work on Fedora due to default firewall rules https://github.com/01org/ciao/issues/526
+- Does not work on Fedora due to default firewall rules. Please see the issue for details on workaround https://github.com/01org/ciao/issues/526
