@@ -130,3 +130,6 @@ cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
 #Cleanup any previous setup
 ./cleanup.sh
 ```
+
+## Known Issues
+- Does not work on Fedora due to default firewall rules https://github.com/01org/ciao/issues/526
