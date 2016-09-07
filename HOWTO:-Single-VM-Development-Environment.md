@@ -1,1 +1,1 @@
-The Ciao Cluster setup has now been simplified. To setup a Single machine test cluster a baremetal system or a VM can be used. For more details see [Single Machine Development Enviornment](https://github.com/01org/ciao/wiki/Single-Machine-Development-Environment)
+The Ciao Cluster setup has now been simplified. To setup a Single machine test cluster a baremetal system or a VM can be used. For more details see [Single Machine Development Environment](https://github.com/01org/ciao/wiki/Single-Machine-Development-Environment)
