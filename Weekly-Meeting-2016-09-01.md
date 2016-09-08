@@ -12,18 +12,6 @@
    * HA/failover: https://github.com/01org/ciao/issues/399 was targetted for sprint2, but we're not doing HA/failover in sprint2 and the file backend for configuration is sufficient then for today.  We need to start plotting out implementation for redundant controller and scheduler.
 
 ##Minutes
-
-###Full IRC Log
-
-
-
-##Minutes
-
-###Full IRC Log
-
-
-
-##Minutes
 =====================
 #ciao-project Meeting
 =====================
