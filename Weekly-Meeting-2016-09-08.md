@@ -4,7 +4,7 @@
 * bugs (10 minutes): pre-seed a list of new or priority up/down candidates into the agenda for meeting focus
  * prioritize
     * New with no priority yet - https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug
-* scrub
+ * scrub
     * P1-https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3AP1
     * P2-https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3AP2 
     * P3-https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3AP3
