@@ -1,15 +1,7 @@
-5/26 - 6/8 Samuel & Kristen
+9/15 - 9/28 Samuel & Manohar
 
-6/9 - 6/22 Mark & Tim
+9/29 - 10/12 Mark & Kristen
 
-6/23 - 7/6 Samuel & Manohar
+10/13 - 10/26 Samuel & Tim
 
-7/7 - 7/20 Mark & Kristen
-
-7/21 - 8/3 Samuel & Tim
-
-8/4 - 8/17 Mark & Manohar
-
-8/18 - 8/31 Samuel & Kristen
-
-9/1 - 9/14 Mark & Tim
+10/27 - 11/7 Mark & Manohar
