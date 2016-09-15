@@ -118,9 +118,15 @@ If the script reports success, it indicates to the developer that any changes ma
 
 Meeting the goal originally outlined at the top of the page, build/setup/running your cluster all-in-one all transpires quickly and easily from the single script.  The time needed for ./setup.sh to build ciao from source, configure it components into a virtual cluster, then launch and teardown containers and VMs is on the order of one minute total elapsed time.
 
+## Expected Output
+
+![Expected terminal output](https://github.com/01org/ciao/blob/master/networking/documentation/SingleMachineCiao.gif)
+
 ## Ongoing Usage
 
 At the end, the ```setup.sh``` script leaves behind a virtual cluster which the user can then continue to use.  Ie: the virtual cluster can also be used to perform additional manual tests in addition to those automated in the script.
+
+
 
 ## Cleanup / Teardown
 
