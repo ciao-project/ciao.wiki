@@ -58,6 +58,15 @@ Hence the cluster is invisible outside the host and completely self contained.
 
 # Getting Started
 
+The following instructions can be performed on a bare metal system or in a VM.
+
+## Virtual Machine Setup
+If you use a VM please ensure that the VM has host CPU pass through enabled.
+```
+<cpu mode='host-passthrough'/>
+```
+This ensures that VT-x and other properties required by Ciao are available to Ciao
+
 ## Install Go
 Install the latest release of go for your distribution
 [Installing Go](https://golang.org/doc/install).
