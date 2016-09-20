@@ -81,10 +81,8 @@ Install latest docker for your distribution based on the instructions from Docke
 Install the following packages which are required:
 
       1. qemu-system-x86_64 and qemu-img, to launch the VMs and create qcow images
-      2. xorriso, to create ISO images for cloudinit
-      3. fuser, part of most distro's psmisc package
-      4. gcc, required to build some of the ciao dependencies
-      5. dnsmasq, required to setup a test DHCP server
+      2. gcc, required to build some of the ciao dependencies
+      3. dnsmasq, required to setup a test DHCP server
 
 On clearlinux all of these dependencies can be satisfied by installing the following bundles:
 ```
@@ -96,12 +94,10 @@ Setup passwordless sudo for the user who will be running the script below.
 
 ## Download and build the sources
 
-Download ciao sources: 
+Download and build the ciao sources: 
 ```
 cd $GOPATH/src
-go get -v -u github.com/01org/ciao/...
-cd $GOPATH/src/github.com/01org/ciao
-go install -v --tags 'debug' ./...
+go get -v -u -tags debug github.com/01org/ciao/...
 ```
 
 You should see no errors.
