@@ -86,7 +86,7 @@ Install the following packages which are required:
 
 On clearlinux all of these dependencies can be satisfied by installing the following bundles:
 ```
-swupd bundle-add cloud-control go-basic os-core-dev kvm-host
+swupd bundle-add cloud-control go-basic os-core-dev kvm-host os-installer
 ```
 ## Setup password less sudo
 
