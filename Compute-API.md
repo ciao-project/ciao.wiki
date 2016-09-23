@@ -20,8 +20,8 @@ Ciao controller is responsible for policy choices around tenant workloads. It pr
 
 | Resource Path | Operation | Description |
 |-----|-----|-----|
-| /v2.1/cncis | [GET](#listCNCIs) | Lists all CNCI agents. |
-| /v2.1/cncis/\{cnci\}/detail | [GET](#listCNCIDetails) | List details of a CNCI agent. |
+| /v2.1/cncis | [GET](#legacyListCNCIs) | Lists all CNCI agents. |
+| /v2.1/cncis/\{cnci\}/detail | [GET](#legacyListCNCIDetails) | List details of a CNCI agent. |
 
 
 
@@ -35,9 +35,9 @@ Lists all CNCI agents.
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | array | [CiaoCNCIs](#github.com.01org.ciao.payloads.CiaoCNCIs) | Returns all CNCI agents data as InstanceId, TenantID, IPv4 and subnets. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | array | [CiaoCNCIs](#github.com.01org.ciao.ciao-controller.types.CiaoCNCIs) | Returns all CNCI agents data as InstanceId, TenantID, IPv4 and subnets. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -50,9 +50,9 @@ List details of a CNCI agent.
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | array | [CiaoCNCIs](#github.com.01org.ciao.payloads.CiaoCNCIs) | Returns details of a CNCI agent as InstanceId, TenantID, IPv4 and subnets. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | array | [CiaoCNCIs](#github.com.01org.ciao.ciao-controller.types.CiaoCNCIs) | Returns details of a CNCI agent as InstanceId, TenantID, IPv4 and subnets. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -73,9 +73,9 @@ List details of a CNCI agent.
 
 | Resource Path | Operation | Description |
 |-----|-----|-----|
-| /v2.1/events | [GET](#listEvents) | List all Events. |
-| /v2.1/events | [DELETE](#clearEvents) | Clear Events Log. |
-| /v2.1/\{tenant\}/events | [GET](#listTenantEvents) | List Events. |
+| /v2.1/events | [GET](#legacyListEvents) | List all Events. |
+| /v2.1/events | [DELETE](#legacyClearEvents) | Clear Events Log. |
+| /v2.1/\{tenant\}/events | [GET](#legacyListTenantEvents) | List Events. |
 
 
 
@@ -89,9 +89,9 @@ List all Events.
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | array | [CiaoEvent](#github.com.01org.ciao.payloads.CiaoEvent) | Returns all events from the log system. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | array | [CiaoEvent](#github.com.01org.ciao.ciao-controller.types.CiaoEvent) | Returns all events from the log system. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -105,8 +105,8 @@ Clear Events Log.
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
 | 202 | object | string | This operation does not return a response body, returns the 202 StatusAccepted code. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -119,9 +119,46 @@ List Events.
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | array | [CiaoEvent](#github.com.01org.ciao.payloads.CiaoEvent) | Returns the events of a tenant from the log system. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | array | [CiaoEvent](#github.com.01org.ciao.ciao-controller.types.CiaoEvent) | Returns the events of a tenant from the log system. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+
+
+
+## v2.1/flavors/{flavor}/servers
+
+| Specification | Value |
+|-----|-----|
+| Resource Path | /v2.1/flavors/{flavor}/servers |
+| API Version | v2.1 |
+| BasePath for the API | http://<ciao-controller-server>:8774/v2.1/ |
+| Consumes | application/json |
+| Produces |  |
+
+
+
+### Operations
+
+
+| Resource Path | Operation | Description |
+|-----|-----|-----|
+| /v2.1/flavors/\{flavor\}/servers/detail | [GET](#listServerDetailsFlavors) | Lists all servers with details for a particular flavor. |
+
+
+
+
+#### API: /v2.1/flavors/\{flavor\}/servers/detail (GET)
+
+
+Lists all servers with details for a particular flavor.
+
+
+
+| Code | Type | Model | Message |
+|-----|-----|-----|-----|
+| 200 | array | [ServerDetails](#github.com.01org.ciao.openstack.compute.ServerDetails) | Returns a list of all servers. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -142,9 +179,9 @@ List Events.
 
 | Resource Path | Operation | Description |
 |-----|-----|-----|
-| /v2.1/nodes | [GET](#listNodes) | Returns a list of all nodes. |
-| /v2.1/nodes/summary | [GET](#nodesSummary) | A summary of all node stats. |
-| /v2.1/nodes/\{node\}/servers/detail | [GET](#serverAction) | Runs the indicated action (os-start, os-stop, os-delete) in a server. |
+| /v2.1/nodes | [GET](#legacyListNodes) | Returns a list of all nodes. |
+| /v2.1/nodes/summary | [GET](#legacyNodesSummary) | A summary of all node stats. |
+| /v2.1/nodes/\{node\}/servers/detail | [GET](#legacyListNodeServers) | A list of servers by node id. |
 
 
 
@@ -159,8 +196,8 @@ Returns a list of all nodes.
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
 | 200 | array | interface | Returns ciao-controller.nodePager with TotalInstances, TotalRunningInstances, TotalPendingInstances, TotalPausedInstances. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -173,24 +210,24 @@ A summary of all node stats.
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | object | interface | Returns payloads.CiaoClusterStatus with TotalNodesReady, TotalNodesFull, TotalNodesOffline and TotalNodesMaintenance. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | object | interface | Returns types.CiaoClusterStatus with TotalNodesReady, TotalNodesFull, TotalNodesOffline and TotalNodesMaintenance. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
 #### API: /v2.1/nodes/\{node\}/servers/detail (GET)
 
 
-Runs the indicated action (os-start, os-stop, os-delete) in a server.
+A list of servers by node id.
 
 
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 202 | object | string | This operation does not return a response body, returns the 202 StatusAccepted code. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | object | interface | Returns types.CiaoServersStats |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -211,7 +248,7 @@ Runs the indicated action (os-start, os-stop, os-delete) in a server.
 
 | Resource Path | Operation | Description |
 |-----|-----|-----|
-| /v2.1/tenants | [GET](#listTenants) | List all tenants. |
+| /v2.1/tenants | [GET](#legacyListTenants) | List all tenants. |
 
 
 
@@ -225,9 +262,9 @@ List all tenants.
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | array | interface | Marshalled format of payloads.CiaoComputeTenants representing the list of all tentants. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | array | interface | Marshalled format of types.CiaoComputeTenants representing the list of all tentants. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -248,8 +285,8 @@ List all tenants.
 
 | Resource Path | Operation | Description |
 |-----|-----|-----|
-| /v2.1/traces | [GET](#listTraces) | List all Traces. |
-| /v2.1/traces/\{label\} | [GET](#traceData) | Trace data of a indicated trace. |
+| /v2.1/traces | [GET](#legacyListTraces) | List all Traces. |
+| /v2.1/traces/\{label\} | [GET](#legacyTraceData) | Trace data of a indicated trace. |
 
 
 
@@ -263,9 +300,9 @@ List all Traces.
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | array | [CiaoTracesSummary](#github.com.01org.ciao.payloads.CiaoTracesSummary) | Returns a summary of each trace in the system. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | array | [CiaoTracesSummary](#github.com.01org.ciao.ciao-controller.types.CiaoTracesSummary) | Returns a summary of each trace in the system. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -278,94 +315,9 @@ Trace data of a indicated trace.
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | array | [CiaoBatchFrameStat](#github.com.01org.ciao.payloads.CiaoBatchFrameStat) | Returns a summary of a trace in the system. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
-
-
-
-## v2.1/{tenant}/flavors
-
-| Specification | Value |
-|-----|-----|
-| Resource Path | /v2.1/{tenant}/flavors |
-| API Version | v2.1 |
-| BasePath for the API | http://<ciao-controller-server>:8774/v2.1/ |
-| Consumes | application/json |
-| Produces |  |
-
-
-
-### Operations
-
-
-| Resource Path | Operation | Description |
-|-----|-----|-----|
-| /v2.1/\{tenant\}/flavors | [GET](#listFlavors) | Lists flavors. |
-| /v2.1/\{tenant\}/flavors/detail | [GET](#listFlavorsDetails) | Lists flavors with details. |
-| /v2.1/\{tenant\}/flavors/\{flavor\} | [GET](#showFlavorDetails) | Shows details for a flavor. |
-| /v2.1/flavors/\{flavor\}/servers/detail | [GET](#listFlavorServerDetail) | Lists all servers with details. |
-
-
-
-
-#### API: /v2.1/\{tenant\}/flavors (GET)
-
-
-Lists flavors.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 200 | array | interface | Returns payloads.NewComputeFlavors() with the corresponding available flavors for the tenant. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
-
-
-
-#### API: /v2.1/\{tenant\}/flavors/detail (GET)
-
-
-Lists flavors with details.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 200 | array | interface | Returns payloads.NewComputeFlavorsDetails() of flavor details. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
-
-
-
-#### API: /v2.1/\{tenant\}/flavors/\{flavor\} (GET)
-
-
-Shows details for a flavor.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 200 | object | [ComputeFlavorDetails](#github.com.01org.ciao.payloads.ComputeFlavorDetails) | Returns details for a flavor. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
-
-
-
-#### API: /v2.1/flavors/\{flavor\}/servers/detail (GET)
-
-
-Lists all servers with details.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 200 | array | [Instance](#github.com.01org.ciao.ciao-controller.types.Instance) | Returns a list of all servers. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | array | [CiaoBatchFrameStat](#github.com.01org.ciao.ciao-controller.types.CiaoBatchFrameStat) | Returns a summary of a trace in the system. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -400,9 +352,9 @@ List the use of all resources used of a tenant from a start to end point of time
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | object | [CiaoTenantResources](#github.com.01org.ciao.payloads.CiaoTenantResources) | Returns the limits and usage of resources of a tenant. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | object | [CiaoTenantResources](#github.com.01org.ciao.ciao-controller.types.CiaoTenantResources) | Returns the limits and usage of resources of a tenant. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -437,9 +389,9 @@ List the use of all resources used of a tenant from a start to end point of time
 
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
-| 200 | object | [CiaoUsageHistory](#github.com.01org.ciao.payloads.CiaoUsageHistory) | Returns the usage of resouces. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 200 | object | [CiaoUsageHistory](#github.com.01org.ciao.ciao-controller.types.CiaoUsageHistory) | Returns the usage of resouces. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -460,73 +412,8 @@ List the use of all resources used of a tenant from a start to end point of time
 
 | Resource Path | Operation | Description |
 |-----|-----|-----|
-| /v2.1/\{tenant\}/servers/\{server\} | [GET](#showServerDetails) | Shows details for a server. |
-| /v2.1/\{tenant\}/servers/\{server\} | [DELETE](#deleteServer) | Deletes a server. |
-| /v2.1/\{tenant\}/servers/detail | [GET](#listServerDetails) | Lists all servers with details. |
-| /v2.1/\{tenant\}/servers | [POST](#createServer) | Creates a server. |
 | /v2.1/\{tenant\}/servers/action | [POST](#tenantServersAction) | Runs the indicated action (os-start, os-stop, os-delete) in the servers. |
-| /v2.1/\{tenant\}/servers/\{server\}/action | [POST](#serverAction) | Runs the indicated action (os-start, os-stop, os-delete) in the a server. |
 
-
-
-
-#### API: /v2.1/\{tenant\}/servers/\{server\} (GET)
-
-
-Shows details for a server.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 200 | object | [ComputeServer](#github.com.01org.ciao.payloads.ComputeServer) | Returns details for a server. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
-
-
-
-#### API: /v2.1/\{tenant\}/servers/\{server\} (DELETE)
-
-
-Deletes a server.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 202 | object | string | This operation does not return a response body, returns the 202 StatusAccepted code. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
-
-
-
-#### API: /v2.1/\{tenant\}/servers/detail (GET)
-
-
-Lists all servers with details.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 200 | array | [Instance](#github.com.01org.ciao.ciao-controller.types.Instance) | Returns details of all servers. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
-
-
-
-#### API: /v2.1/\{tenant\}/servers (POST)
-
-
-Creates a server.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 202 | object | [Server](#github.com.01org.ciao.payloads.Server) | Returns payloads.ComputeCreateServer and payloads.ComputeServer with data of the created server. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
 
@@ -540,22 +427,7 @@ Runs the indicated action (os-start, os-stop, os-delete) in the servers.
 | Code | Type | Model | Message |
 |-----|-----|-----|-----|
 | 202 | object | string | This operation does not return a response body, returns the 202 StatusAccepted code. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
-
-
-
-#### API: /v2.1/\{tenant\}/servers/\{server\}/action (POST)
-
-
-Runs the indicated action (os-start, os-stop, os-delete) in the a server.
-
-
-
-| Code | Type | Model | Message |
-|-----|-----|-----|-----|
-| 202 | object | string | This operation does not return a response body, returns the 202 StatusAccepted code. |
-| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
-| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.payloads.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
+| 400 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 40x corresponding code. |
+| 500 | object | [HTTPReturnErrorCode](#github.com.01org.ciao.ciao-controller.HTTPReturnErrorCode) | The response contains the corresponding message and 50x corresponding code. |
 
 
