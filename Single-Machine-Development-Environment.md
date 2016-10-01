@@ -67,6 +67,18 @@ If you use a VM please ensure that the VM has host CPU pass through enabled.
 ```
 This ensures that VT-x and other properties required by Ciao are available to Ciao
 
+## Cluster External Network Access
+
+if you desire to provide external network connectivity to the workloads then the host needs to act as gateway to the internet. The host needs to enable ipv4 forwarding and ensure all traffic exiting the cluster via the host is NATed.
+
+This assumes the host has a single network interface. For multi homed systems, the setup is more complicated and needs appropriate routing setup which is outside the scope of this document.
+
+This can be done by
+```
+echo 1 > /proc/sys/net/ipv4/ip_forward
+iptables -t nat -A POSTROUTING -o $device -j MASQUERADE #$device is the network interface on the host
+```
+
 ## Install Go
 Install the latest release of go for your distribution
 [Installing Go](https://golang.org/doc/install).
