@@ -8,3 +8,4 @@
     * P1-https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3AP1
     * P2s for the next milestone - https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3AP2+milestone%3A%22Sprint+3%22
 * prior meeting actions (5 minutes): check prior meetings' minutes ACTION items from minutes for progress and resolution
+ * Tim had AR from prior meeting to discuss Identity abstractions in this meeting
