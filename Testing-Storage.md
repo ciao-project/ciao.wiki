@@ -1,6 +1,6 @@
 The ciao project now has just added support for cluster wide storage.  This page will outline the supported use cases and explain how they can be tested via ciao-cli.  All testing can be performed via the [Single Machine VM](https://github.com/01org/ciao/wiki/Single-Machine-Development-Environment).
 
-# Listing, Creating and Deleting volumes.
+# Listing, Creating and Deleting volumes
 
 These tasks can all be accomplished using the ciao-cli storage command.
 
@@ -204,5 +204,28 @@ Volume #1
 	Description      []
 ```
 
-Note that this volume is not delete when the instance is deleted.  It needs to be manually deleted using ciao-cli volume delete when you're finished with it.
+Note that this volume is not deleted when the instance is deleted.  It needs to be manually deleted using ciao-cli volume delete when you're finished with it.
+
+# Deleting Volumes
+
+__NOTE THIS DOESN'T CURRENTLY WORK__
+
+Volumes can be deleted using the ciao-cli storage delete command.  We can see an example of its use by deleting the volume created to host the _Boot Fedora23 from created volume based on image_ instance created in the previous section.  Let's first delete the instance and check the status of our volume.  It should have transitioned from _in use_ to _available_.
+
+```
+# ciao-cli instance delete --instance faa2d355-0843-466e-9794-b83f98caf581
+# ciao-cli volume list
+Volume #1
+	Name             []
+	Size             [0 GB]
+	UUID             [6aa4eb44-14a9-496f-86f2-114f8ca61a26]
+	Status           [available]
+	Description      []
+```
+
+To delete the volume we simply need to type
+
+```
+# ciao-cli volume delete --volume 6aa4eb44-14a9-496f-86f2-114f8ca61a26
+```
 
