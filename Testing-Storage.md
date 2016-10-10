@@ -9,7 +9,7 @@ These tasks can all be accomplished using the ciao-cli storage command.
 To create a new empty volume called my volume with a maximum size of 1GB type
 
 ```
-ciao-cli volume add --name "empty-volume"
+# ciao-cli volume add --name "empty-volume"
 Created new volume: 6d8ed469-f22c-4deb-826b-747a6de76639
 ```
 
@@ -18,10 +18,10 @@ Created new volume: 6d8ed469-f22c-4deb-826b-747a6de76639
 The first command creates a volume from an existing qcow2 image.  You should be able to specify any image format that is understood by qemu-img, i.e., _bochs vvfat rbd vpc parallels tftp ftp ftps raw https qcow http dmg qcow2 quorum null-aio cloop vdi iscsi null-co vhdx blkverify file vmdk host_cdrom blkdebug host_device sheepdog qed nbd_, although so far we've only tested qcow2.
 
 ```
-ciao-cli volume add -name from-image -source /var/lib/ciao/images/Fedora-Cloud-Base-24-1.2.x86_64.qcow2
+# ciao-cli volume add -name from-image -source /var/lib/ciao/images/Fedora-Cloud-Base-24-1.2.x86_64.qcow2
 Created new volume: bf57ee5b-a05a-4c2a-b301-0615c1fc818a
 
-ciao-cli volume add -name from-image -source /var/lib/ciao/images/Fedora-Cloud-Base-24-1.2.x86_64.qcow2
+# ciao-cli volume add -name from-volume -source /var/lib/ciao/images/Fedora-Cloud-Base-24-1.2.x86_64.qcow2
 Created new volume: 00182d9b-d517-43a3-b928-0a7a0c85de73
 ```
 
@@ -30,16 +30,16 @@ Created new volume: 00182d9b-d517-43a3-b928-0a7a0c85de73
 Listing volumes is nice and easy.  Simply use the volume list command as follows
 
 ```
-ciao-cli volume list
+# ciao-cli volume list
 Volume #1
-	Name             [empty-volume]
+	Name             [from-image]
 	Size             [1 GB]
 	UUID             [bf57ee5b-a05a-4c2a-b301-0615c1fc818a]
 	Status           [available]
 	Description      []
 
 Volume #2
-	Name             [empty-volume]
+	Name             [from-volume]
 	Size             [1 GB]
 	UUID             [00182d9b-d517-43a3-b928-0a7a0c85de73]
 	Status           [available]
@@ -52,3 +52,53 @@ Volume #3
 	Status           [available]
 	Description      []
 ```
+
+# Attaching and Detaching Volumes to and from Containers
+
+Volumes can be attached to instances at creation time or after the instance has been created.
+
+## Attaching a Volume to an Existing Instance (VM)
+
+First, let's create an instance and connect to the instance.  The easiest way to do this is via spice.  If you're testing with the Single Machine VM, edit the [run_launcher.sh](https://github.com/01org/ciao/blob/master/testutil/singlevm/run_launcher.sh) script and add the --with-ui spice option to the end of the command than runs ciao-launcher.  Now launch the VM, grep the launcher logs for the spice connection information and run spice
+
+```
+# ciao-cli instance add --workload 69e84267-ed01-4738-b15f-b47de06b62e7 -instances 1
+Created new instance: dc002711-a07c-4d74-92cd-f7e3cbe60ddb
+#
+# grep 'Connect to vm with' /var/lib/ciao/logs/launcher/ciao-launcher.INFO
+I1010 14:41:40.442154    3923 qemu.go:404] Connect to vm with spicec -h 198.51.100.1 -p 6626
+# spicy -h 198.51.100.1 -p 6626
+```
+
+You should see the VM.  Log into the VM with the user provisioned in the user data (test.yaml) associated with the workload.  If you're testing in Single Machine VM the user/password is demouser/ciao.  Log into the instance and run
+
+```
+# sudo fdisk -l
+```
+
+You should see two drives, /dev/vda and /dev/vdb.
+
+Now attach one of the volumes you have already created to the new instance.  In the example below we are going to attach the empty-volume, and then display information about that volume.
+
+```
+# ciao-cli  volume attach -instance dc002711-a07c-4d74-92cd-f7e3cbe60ddb -volume 6d8ed469-f22c-4deb-826b-747a6de76639
+Attached volume: 6d8ed469-f22c-4deb-826b-747a6de76639
+#
+# ciao-cli volume show --volume 6d8ed469-f22c-4deb-826b-747a6de76639
+	Name             [empty-volume]
+	Size             [1 GB]
+	UUID             [6d8ed469-f22c-4deb-826b-747a6de76639]
+	Status           [in-use]
+	Description      []
+```
+
+Note that the volume now says that it is in use.
+
+Finally, we need to return to our spice session and re-run sudo fdisk -l.  We should see that a new disk has appeared, /dev/vdc.  We can't yet mount this disk inside the instance as it does not yet contain a file system.  We attached the empty volume, remember.  This is easily remedied.  Inside the instance type:
+
+```
+sudo mkfs.ext4 /dev/vdc
+sudo mount /dev/vdc /mnt
+```
+
+You should now be able to access the volume via the /mnt folder on your instance.  Create a file, hello-ciao.txt, in this instance for future use.
