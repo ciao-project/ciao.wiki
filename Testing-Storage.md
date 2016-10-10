@@ -92,13 +92,13 @@ Attached volume: 6d8ed469-f22c-4deb-826b-747a6de76639
 	Description      []
 ```
 
-Note that the volume now says that it is in use.
+Note that the volume command now reports that it is in use.
 
 Finally, we need to return to our spice session and re-run sudo fdisk -l.  We should see that a new disk has appeared, /dev/vdc.  We can't yet mount this disk inside the instance as it does not yet contain a file system.  We attached the empty volume, remember.  This is easily remedied.  Inside the instance type:
 
 ```
-sudo mkfs.ext4 /dev/vdc
-sudo mount /dev/vdc /mnt
+# sudo mkfs.ext4 /dev/vdc
+# sudo mount /dev/vdc /mnt
 ```
 
 You should now be able to access the volume via the /mnt folder on your instance.  Create a file, hello-ciao.txt, in this instance for future use.
