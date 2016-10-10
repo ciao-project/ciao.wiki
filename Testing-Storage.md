@@ -55,7 +55,7 @@ Volume #3
 
 # Attaching and Detaching Volumes to and from Containers
 
-Volumes can be attached to instances at creation time or after the instance has been created.
+Volumes can be attached to instances at creation time or after the instance has been created.  Currently, a given volume can only be attached to a single instance at any one time.  We plan to add support for attaching readonly volumes to multiple instances soon.
 
 ## Attaching a Volume to an Existing Instance (VM)
 
@@ -102,3 +102,23 @@ Finally, we need to return to our spice session and re-run sudo fdisk -l.  We sh
 ```
 
 You should now be able to access the volume via the /mnt folder on your instance.  Create a file, hello-ciao.txt, in this instance for future use.
+
+## Detaching a Volume
+
+Detaching a volume is easy with the volume detach command.  To detach the empty volume from our instance type
+
+```
+# ciao-cli volume detach --volume 6d8ed469-f22c-4deb-826b-747a6de76639
+Detached volume: 6d8ed469-f22c-4deb-826b-747a6de76639
+```
+
+Run sudo fdisk -l inside the instance once more.  You should see that the /dev/vdc has disappeared.  You can confirm this by running ciao-cli volume show again.  The status of the volume should be __available__, e.g.,
+
+```
+# ciao-cli volume show --volume 6d8ed469-f22c-4deb-826b-747a6de76639
+	Name             [empty-volume]
+	Size             [1 GB]
+	UUID             [6d8ed469-f22c-4deb-826b-747a6de76639]
+	Status           [available]
+	Description      []
+```
