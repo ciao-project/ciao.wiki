@@ -112,7 +112,7 @@ Detaching a volume is easy with the volume detach command.  To detach the empty 
 Detached volume: 6d8ed469-f22c-4deb-826b-747a6de76639
 ```
 
-Run sudo fdisk -l inside the instance once more.  You should see that the /dev/vdc has disappeared.  You can confirm this by running ciao-cli volume show again.  The status of the volume should be __available__, e.g.,
+Run sudo fdisk -l inside the instance once more.  You should see that the /dev/vdc has disappeared.  You can confirm this by running ciao-cli volume show again.  The status of the volume should be _available_, e.g.,
 
 ```
 # ciao-cli volume show --volume 6d8ed469-f22c-4deb-826b-747a6de76639
