@@ -125,8 +125,6 @@ Run sudo fdisk -l inside the instance once more.  You should see that the /dev/v
 
 ## Attaching a volume at Startup
 
-__THIS IS NOT WORKING RIGHT NOW.  THE CONTROLLER TABLE DID NOT GET UPDATED CORRECTLY__
-
 The only way to attach a volume at startup is to edit a controller configuration file called [workload_storage.csv](https://github.com/01org/ciao/blob/master/ciao-controller/tables/workload_storage.csv).  Each row in this file associates and existing volume with a workload or contains instructions for creating a new volume, based on a specified image, to an instance.  Here's an example file
 
 ```
@@ -155,9 +153,10 @@ Now start an instance of the ca957444-fa46-11e5-94f9-38607786d9ec workload, conn
 # ciao-cli instance add --workload ca957444-fa46-11e5-94f9-38607786d9ec --instances 1
 Created new instance: 73236334-2881-471f-9ae5-f09b7a454373
 # sudo docker exec -it 73236334-2881-471f-9ae5-f09b7a454373 /bin/bash
-# ls /volumes/6d8ed469-f22c-4deb-826b-747a6de76639
+root@1dc890b8-c833-41de-bb51-5b6244cd32ca:/# cat /volumes/6d8ed469-f22c-4deb-826b-747a6de76639/hello-ciao.txt
+Hello ciao.
 ```
 
-You should see your hello-ciao.txt file you created in the VM earlier.
+You should see the hello-ciao.txt file you created in the VM earlier.
 
 
