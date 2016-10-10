@@ -121,11 +121,13 @@ You can now quickly verify that all aspects of Ciao including VM launch, contain
 cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
 #Cleanup any previous setup
 ./cleanup.sh
-#Perform a full cluster test
+#Set up the Single VM
 ./setup.sh
+#Perform a full cluster test
+./verify.sh
 ```
 
-The ```setup.sh``` script will:
+The ```verify.sh``` script will:
 - Create multiple Instances of Tenant VMs and Containers
 - Test network connectivity between containers
 - Test for ssh reach ability into VMs
@@ -133,7 +135,7 @@ The ```setup.sh``` script will:
 
 If the script reports success, it indicates to the developer that any changes made have not broken any functionality across all the Ciao components.
 
-Meeting the goal originally outlined at the top of the page, build/setup/running your cluster all-in-one all transpires quickly and easily from the single script.  The time needed for ./setup.sh to build ciao from source, configure it components into a virtual cluster, then launch and teardown containers and VMs is on the order of one minute total elapsed time.
+Meeting the goal originally outlined at the top of the page, build/setup/running your cluster all-in-one all transpires quickly and easily from the single script.  The time needed for ./setup.sh and ./verify.sh to build ciao from source, configure it components into a virtual cluster, then launch and teardown containers and VMs is on the order of one minute total elapsed time.
 
 ## Expected Output
 
@@ -143,6 +145,21 @@ Meeting the goal originally outlined at the top of the page, build/setup/running
 
 At the end, the ```setup.sh``` script leaves behind a virtual cluster which the user can then continue to use.  Ie: the virtual cluster can also be used to perform additional manual tests in addition to those automated in the script.
 
+## Running the BAT tests
+
+The ciao project includes a set of acceptance tests that must pass before each release is made.  The tests perform various tasks such as listing workloads, creating and deleting instances, etc.  These tests can be run inside the Single Machine VM. 
+
+```
+cd $GOPATH/src/github.com/01org/ciao/_relase/bat
+#Only needed the first time you run the tests
+pip install -r requirements.txt
+#Run the tests.  They can take a couple of minutes to run
+python release_test.py
+#Check the generated report.tap file to verify everything passed
+cat report.tap
+```
+
+For more information on the BAT tests please see the [README](https://github.com/01org/ciao/blob/master/_release/bat/README).
 
 
 ## Cleanup / Teardown
