@@ -59,12 +59,12 @@ Volumes can be attached to instances at creation time or after the instance has 
 
 ## Attaching a Volume to an Existing Instance (VM)
 
-First, let's create an instance and connect to the instance.  The easiest way to do this is via spice.  If you're testing with the Single Machine VM, edit the [run_launcher.sh](https://github.com/01org/ciao/blob/master/testutil/singlevm/run_launcher.sh) script and add the --with-ui spice option to the end of the command than runs ciao-launcher.  Now launch the VM, grep the launcher logs for the spice connection information and run spice
+First, let's create an instance and connect to the instance.  The easiest way to do this is via spice.  If you're testing with the Single Machine VM, edit the [run_launcher.sh](https://github.com/01org/ciao/blob/master/testutil/singlevm/run_launcher.sh) script and add the --with-ui spice option to the end of the command than runs ciao-launcher.  Now launch the VM, grep the launcher logs for the spice connection information and run spice.  Note that we sleep for a few seconds before grepping the launcher logs to make sure the logs have been flushed.  You should see at least two results from your grep command.  The result will correspond to the CNCI instance.  The last should be for your newly launched instance.
 
 ```
 # ciao-cli instance add --workload 69e84267-ed01-4738-b15f-b47de06b62e7 -instances 1
 Created new instance: dc002711-a07c-4d74-92cd-f7e3cbe60ddb
-#
+# sleep 5
 # grep 'Connect to vm with' /var/lib/ciao/logs/launcher/ciao-launcher.INFO
 I1010 14:41:40.442154    3923 qemu.go:404] Connect to vm with spicec -h 198.51.100.1 -p 6626
 # spicy -h 198.51.100.1 -p 6626
@@ -159,4 +159,28 @@ Hello ciao.
 
 You should see the hello-ciao.txt file you created in the VM earlier.
 
+# Boot from Volume
 
+Boot from volume is fairly easy to test as a workload that boots from volume has been pre-created in ciao-controller example tables.
+
+```
+Workload 5
+	Name: Boot Fedora23 from created volume based on image
+	UUID:79034317-3beb-447e-987d-4e310a8cf410
+	Image UUID: 
+	CPUs: 2
+	Memory: 128 MB
+```
+
+All we need to do is
+
+```
+# ciao-cli instance add --workload 79034317-3beb-447e-987d-4e310a8cf410 --instances 1
+# sleep 5
+# grep 'Connect to vm with' /var/lib/ciao/logs/launcher/ciao-launcher.INFO 
+I1010 16:38:12.081061   24323 qemu.go:404] Connect to vm with spicec -h 198.51.100.1 -p 6797
+I1010 16:38:40.327703   24323 qemu.go:404] Connect to vm with spicec -h 198.51.100.1 -p 6063
+# spicy -h 198.51.100.1 -p 6063
+```
+
+You should be able to log into the instance.
