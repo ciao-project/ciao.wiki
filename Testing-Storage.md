@@ -53,9 +53,9 @@ Volume #3
 	Description      []
 ```
 
-# Attaching and Detaching Volumes to and from Containers
+# Attaching and Detaching Volumes
 
-Volumes can be attached to instances at creation time or after the instance has been created.  Currently, a given volume can only be attached to a single instance at any one time.  We plan to add support for attaching readonly volumes to multiple instances soon.
+Volumes can be attached to instances at creation time or after the instance has been created.  Currently, a given volume can only be attached to a single instance at any one time.  We plan to add support for attaching readonly volumes to multiple instances soon.  Note that it is not possible to attach a volume to a container after that container has been created.  Volumes can only be attached to containers at creation time.
 
 ## Attaching a Volume to an Existing Instance (VM)
 
@@ -122,3 +122,42 @@ Run sudo fdisk -l inside the instance once more.  You should see that the /dev/v
 	Status           [available]
 	Description      []
 ```
+
+## Attaching a volume at Startup
+
+__THIS IS NOT WORKING RIGHT NOW.  THE CONTROLLER TABLE DID NOT GET UPDATED CORRECTLY__
+
+The only way to attach a volume at startup is to edit a controller configuration file called [workload_storage.csv](https://github.com/01org/ciao/blob/master/ciao-controller/tables/workload_storage.csv).  Each row in this file associates and existing volume with a workload or contains instructions for creating a new volume, based on a specified image, to an instance.  Here's an example file
+
+```
+workload_id                         |volume_id|bootable|persistent|size|source_type|source_id
+79034317-3beb-447e-987d-4e310a8cf410|         |1       |1         |0   |image      |73a86d7e-93c0-480e-9c41-ab42f69b7799
+```
+
+It instructs controller to attach a new volume to each instance created from the 79034317-3beb-447e-987d-4e310a8cf410 workload.  Instances creates from this workload will boot from these newly created volumes.  Let's modify this file to attach the empty-volume instance we created above to a docker container workload.  The Single Machine VM ships with a docker workload with a UUID of ca957444-fa46-11e5-94f9-38607786d9ec.  To attach this instance at creation time to a volume we need to add the following line to workload_storage.csv.
+
+```
+ca957444-fa46-11e5-94f9-38607786d9ec,6d8ed469-f22c-4deb-826b-747a6de76639,0,1,0,"",""
+```
+
+The kill and restart controller.  This is needed to force controller to re-parse the csv file we've just edited.  Assuming you're working on Single VM, type
+
+```
+# sudo killall ciao-controller
+# pushd ~/local
+# sudo /home/singlevm/hostgo/bin/ciao-controller --cacert=./CAcert-singlevm.pem --cert=./cert-Controller-singlevm.pem --single --v 3 &
+# popd
+```
+
+Now start an instance of the ca957444-fa46-11e5-94f9-38607786d9ec workload, connect to the container and check to see whether any volumes have been attached.
+
+```
+# ciao-cli instance add --workload ca957444-fa46-11e5-94f9-38607786d9ec --instances 1
+Created new instance: 73236334-2881-471f-9ae5-f09b7a454373
+# sudo docker exec -it 73236334-2881-471f-9ae5-f09b7a454373 /bin/bash
+# ls /volumes/6d8ed469-f22c-4deb-826b-747a6de76639
+```
+
+You should see your hello-ciao.txt file you created in the VM earlier.
+
+
