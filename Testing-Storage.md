@@ -184,3 +184,25 @@ I1010 16:38:40.327703   24323 qemu.go:404] Connect to vm with spicec -h 198.51.1
 ```
 
 You should be able to log into the instance.
+
+Let's take a look at the default workload_storage.csv again.
+
+```
+workload_id                         |volume_id|bootable|persistent|size|source_type|source_id
+79034317-3beb-447e-987d-4e310a8cf410|         |1       |1         |0   |image      |73a86d7e-93c0-480e-9c41-ab42f69b7799
+```
+
+You'll see that there is an entry for our workload, 79034317-3beb-447e-987d-4e310a8cf410.  However, no volume UUID is specified.  Rather there's a source_id which references a pre-existing image in the image service, or under /var/lib/ciao/images.  Each time an instance is created from this workload a new volume is created to boot the instance.  The volume is initialised with the contents of the 73a86d7e-93c0-480e-9c41-ab42f69b7799 image.  You can verify this by running a ciao-cli volume list.  You should see a new in-use volume, e.g.,
+
+```
+# ciao-cli volume list
+Volume #1
+	Name             []
+	Size             [0 GB]
+	UUID             [6aa4eb44-14a9-496f-86f2-114f8ca61a26]
+	Status           [in-use]
+	Description      []
+```
+
+Note that this volume is not delete when the instance is deleted.  It needs to be manually deleted using ciao-cli volume delete when you're finished with it.
+
