@@ -27,9 +27,9 @@ $ docker run --privileged -v /path/to/your/.ssh/key:/root/.ssh/id_rsa \
 
 Once you're inside the container, you will need to setup the configuration files for your cluster:
 
-- The hosts file is the hosts inventory file and contains the IP addresses/FQDN of your nodes, grouped under the roles they will serve
-- The groups_vars/all file contains variables that will be applied to your ciao setup. The mandatory variables are already there; be sure to change the values accordingly to fit your environment
-- The ciao_guest_key value in :file:`groups_var/all` is the key to be used to connect to the VMs created by ciao; you can use the ssh-keygen command to create one.
+- The `hosts` file is the hosts inventory file and contains the IP addresses/FQDN of your nodes, grouped under the roles they will serve
+- The `groups_vars/all` file contains variables that will be applied to your ciao setup. The mandatory variables are already there; be sure to change the values accordingly to fit your environment
+- The `ciao_guest_key` value in :file:`groups_var/all` is the key to be used to connect to the VMs created by ciao; you can use the ssh-keygen command to create one.
 
 A full list of available variables can be found in the :file:`defaults/main.yml` file of each role at https://github.com/clearlinux/clear-config-management/tree/master/roles
 
@@ -51,6 +51,7 @@ Note: The playbook will create the following files in the current folder of the 
 ```
 
 The `--extra-vars "ciao_dev=true"` parameter will compile and deploy ciao from the latest development branch
+
 ## Verify
 
 After ansible is done with the setup, you can verify the cluster is ready by running the following command on the controller node. Change the username, password, controller, and identity values to match your setup, as was specified in the groups_var/all file:
