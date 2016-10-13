@@ -3,7 +3,7 @@
 1. User creates volume ahead and attach at launch
 2. User creates volume ahead and attaches later
 3. Boot from volume
-4. Create automatcially at launch time using cloud init
+4. Create automatically at launch time using cloud init
 5. Detach volume
 6. Destroy volume
 7. Destroy when VM exits
