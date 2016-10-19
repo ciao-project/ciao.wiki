@@ -71,9 +71,9 @@ This ensures that VT-x and other properties required by Ciao are available to Ci
 
 if you desire to provide external network connectivity to the workloads then the host needs to act as gateway to the internet. The host needs to enable ipv4 forwarding and ensure all traffic exiting the cluster via the host is NATed.
 
-This assumes the host has a single network interface. For multi homed systems, the setup is more complicated and needs appropriate routing setup which is outside the scope of this document.
+This assumes the host has a single network interface. For multi homed systems, the setup is more complicated and needs appropriate routing setup which is outside the scope of this document. If you have a custom firewall configuration, you will need set things up appropriately.
 
-This can be done by
+Very simplistically this can be done by
 ```
 iptables -t nat -A POSTROUTING -o $device -j MASQUERADE #$device is the network interface on the host
 
@@ -83,6 +83,8 @@ echo 1 > /proc/sys/net/ipv4/ip_forward
 ## Install Go
 Install the latest release of go for your distribution
 [Installing Go](https://golang.org/doc/install).
+
+> NOTE: Go version 1.7 or later is required for Ciao. Ciao will not work with older version of Go. Hence it is best you download and install the latest version of Go if you distro is not on Go 1.7.
 
 ## Install Docker
 Install latest docker for your distribution based on the instructions from Docker
