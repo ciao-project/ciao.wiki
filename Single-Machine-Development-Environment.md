@@ -75,8 +75,9 @@ This assumes the host has a single network interface. For multi homed systems, t
 
 This can be done by
 ```
-echo 1 > /proc/sys/net/ipv4/ip_forward
 iptables -t nat -A POSTROUTING -o $device -j MASQUERADE #$device is the network interface on the host
+
+echo 1 > /proc/sys/net/ipv4/ip_forward
 ```
 
 ## Install Go
