@@ -44,9 +44,8 @@ Hence the cluster is invisible outside the host and completely self contained.
   |          ||        ||          ||           ||        Server]   |         ||        |
   |          ||        ||          ||           ||           ||     |         ||        |
   |      --------------------------------------------------------------------------     |                            
-  |                      Host Local Network Bridge (macvlan - eth10)                    |
+  |                      Host Local Network Bridge + macvlan (ciao_eth, ciaovlan)       |
   |                                                                                     |
-  |
   |                                                                                     |
   | ____________________________________________________________________________________|
 
