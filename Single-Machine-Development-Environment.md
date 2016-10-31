@@ -123,7 +123,7 @@ You can now quickly verify that all aspects of Ciao including VM launch, contain
 cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
 #Cleanup any previous setup
 ./cleanup.sh
-#Set up the Single VM
+#Set up the test enviornment
 ./setup.sh
 #Perform a full cluster test
 ./verify.sh
