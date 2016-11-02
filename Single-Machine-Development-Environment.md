@@ -1,6 +1,6 @@
 # Ciao Single Machine Development and Test Environment
 
-Developing cluster software is complicated if you must actually run a whole cluster on a set of physical machines.  This begs for a development environment that is self contained and can be run without any setup.  This page documents a way to set up an entire Ciao cluster inside a single machine.  This cluster-in-an-machine mode is ideal for developers that desire the ability to build Ciao from sources, make changes and perform quick end to end functional integration testing without requiring multiple machines/VM's or creating a custom networking environment or maintaining a bevy of physical machines and a physical network.
+Developing cluster software is complicated if you must actually run a whole cluster on a set of physical machines.  This begs for a development environment that is self contained and can be run without any setup.  This page documents a way to set up an entire Ciao cluster inside a single machine.  This cluster-in-a-machine mode is ideal for developers that desire the ability to build Ciao from sources, make changes and perform quick end to end functional integration testing without requiring multiple machines/VM's or creating a custom networking environment or maintaining a bevy of physical machines and a physical network.
 
 In this case Ciao is configured in a special all in one development mode where cluster nodes have dual roles (i.e launcher can be a Network Node and a Compute Node at the same time)
 
@@ -152,8 +152,9 @@ At the end, the ```setup.sh``` script leaves behind a virtual cluster which the 
 The ciao project includes a set of acceptance tests that must pass before each release is made.  The tests perform various tasks such as listing workloads, creating and deleting instances, etc.  These tests can be run inside the Single Machine VM. 
 
 ```
-cd $GOPATH/src/github.com/01org/ciao/_relase/bat
+cd $GOPATH/src/github.com/01org/ciao/_release/bat
 #Only needed the first time you run the tests
+#You may need to install python-pip on your system
 pip install -r requirements.txt
 #Run the tests.  They can take a couple of minutes to run
 python release_test.py
