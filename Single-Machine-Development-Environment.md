@@ -145,24 +145,30 @@ Meeting the goal originally outlined at the top of the page, build/setup/running
 
 ## Ongoing Usage
 
-At the end, the ```setup.sh``` script leaves behind a virtual cluster which the user can then continue to use.  Ie: the virtual cluster can also be used to perform additional manual tests in addition to those automated in the script.
+Once it's finished, the ```setup.sh``` script leaves behind a virtual cluster which can be used to perform manual tests.  These tests are performed using the [ciao-cli](https://github.com/01org/ciao/blob/master/ciao-cli/README.md) tool.  The ciao-cli tool requires that some environment variables be set up before it will work properly.  These variables contain the URLs of the various ciao services and the credentials needed to access these services.  The setup.sh script creates a shell source that contains valid values for the newly set up cluster.  To initialise these variables you just need to source that file, e.g,
+
+```
+. ~/local/demo.sh
+```
+
+To check everything is working try the following command
+
+```
+ciao-cli workload list
+```
 
 ## Running the BAT tests
 
-The ciao project includes a set of acceptance tests that must pass before each release is made.  The tests perform various tasks such as listing workloads, creating and deleting instances, etc.  These tests can be run inside the Single Machine VM. 
+The ciao project includes a set of acceptance tests that must pass before each release is made.  The tests perform various tasks such as listing workloads, creating and deleting instances, etc.  These tests can be run inside the Single Machine VM.
 
 ```
+# Source the demo.sh file if you have not already done so
+. ~/local/demo.sh
 cd $GOPATH/src/github.com/01org/ciao/_release/bat
-#Only needed the first time you run the tests
-#You may need to install python-pip on your system
-pip install -r requirements.txt
-#Run the tests.  They can take a couple of minutes to run
-python release_test.py
-#Check the generated report.tap file to verify everything passed
-cat report.tap
+go test -v ./...
 ```
 
-For more information on the BAT tests please see the [README](https://github.com/01org/ciao/blob/master/_release/bat/README).
+For more information on the BAT tests please see the [README](https://github.com/01org/ciao/blob/master/_release/bat/README.md).
 
 
 ## Cleanup / Teardown
