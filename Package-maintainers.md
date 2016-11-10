@@ -15,3 +15,6 @@ The individual ciao packages are maintained primarily by the following developer
 * payloads Samuel Ortiz
 * test-cases: Mark Ryan
 * configuration: Samuel Ortiz
+* _DeploymentAndDistroPackaging - Alberto Murillo
+* _release/bat - Mark Ryan
+* bat - Mark Ryan
