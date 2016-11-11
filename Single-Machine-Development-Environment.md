@@ -181,4 +181,40 @@ cd $GOPATH/src/github.com/01org/ciao/testutil/singlevm
 ```
 
 ## Known Issues
-- Does not work on Fedora due to default firewall rules. Please see the issue for details on workaround https://github.com/01org/ciao/issues/526
+- Does not work on Fedora due to default firewall rules. 
+https://github.com/01org/ciao/issues/526
+
+In order to allow the traffic required by the test cases you can add temporary rules like the ones show below
+```
+#!/bin/bash
+iptables -I INPUT   1 -p tcp -m tcp --dport 8888 -j ACCEPT
+iptables -I INPUT   1 -p 47 -j ACCEPT
+iptables -I OUTPUT  1 -p 47 -j ACCEPT
+iptables -I INPUT   1 -p tcp --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+iptables -I OUTPUT  1 -p tcp --sport 22 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+iptables -I FORWARD 1 -p tcp --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+iptables -I FORWARD 1 -p tcp --sport 22 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+iptables -I FORWARD 1 -p udp -m udp --dport 67:68 -j ACCEPT
+iptables -I FORWARD 1 -p udp -m udp --dport 123 -j ACCEPT
+iptables -I FORWARD 1 -p udp -m udp --dport 53 -j ACCEPT
+iptables -I FORWARD 1 -p udp -m udp --dport 5355 -j ACCEPT
+iptables -I FORWARD 1 -p icmp -j ACCEPT
+```
+
+And delete them after the tests using
+```
+#!/bin/bash
+iptables -D INPUT   -p tcp -m tcp --dport 8888 -j ACCEPT
+iptables -D INPUT   -p 47 -j ACCEPT
+iptables -D OUTPUT  -p 47 -j ACCEPT
+iptables -D INPUT   -p tcp --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+iptables -D OUTPUT  -p tcp --sport 22 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+iptables -D FORWARD -p tcp --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+iptables -D FORWARD -p tcp --sport 22 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+iptables -D FORWARD -p udp -m udp --dport 67:68 -j ACCEPT
+iptables -D FORWARD -p udp -m udp --dport 123 -j ACCEPT
+iptables -D FORWARD -p udp -m udp --dport 53 -j ACCEPT
+iptables -D FORWARD -p udp -m udp --dport 5355 -j ACCEPT
+iptables -D FORWARD -p icmp -j ACCEPT
+```
+
