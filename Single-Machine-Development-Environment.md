@@ -64,6 +64,8 @@ If you use a VM please ensure that the VM has host CPU pass through enabled.
 ```
 <cpu mode='host-passthrough'/>
 ```
+On the Qemu command line this is accomplished with ```-cpu host```.
+
 This ensures that VT-x and other properties required by Ciao are available to Ciao
 
 ## Cluster External Network Access
