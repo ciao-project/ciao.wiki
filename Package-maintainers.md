@@ -4,7 +4,8 @@ Any questions on pull requests or individual components can always be posted to 
 
 The individual ciao packages are maintained primarily by the following developers.
 
-* ciao-{cert,cli}: Samuel Ortiz
+* ciao-cli: Tim Pepper
+* ciao-cert: William Douglas
 * ciao-controller: Kristen Carlson Accardi
 * ciao-scheduler: Tim Pepper
 * networking: Manohar Castelino
