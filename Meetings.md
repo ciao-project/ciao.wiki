@@ -2,6 +2,8 @@
 
 Every week at 9am PST on freenode:#ciao-project.  Meetings will follow a loose [template agenda](https://github.com/01org/ciao/wiki/Meetings-Weekly-Agenda-Template) which should be refined ahead of the specific meeting.
 
+# There will be no weekly meeting December 22nd and December 29th 2016.
+
 * 2016
  * [[Weekly-Meeting-2016-12-01]]
  * [[Weekly-Meeting-2016-11-17]]
