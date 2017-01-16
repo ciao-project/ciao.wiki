@@ -13,7 +13,7 @@ The ciao configuration architecture design goals is two-fold:
 #Architecture Overview
 Ciao's cluster configuration is stored and fetched from a cluster specific storage back-end, with which
 the [ciao configuration package](https://github.com/01org/ciao/tree/master/configuration) interacts.
-Supported back-ends are plain local file, `etcd[WIP]` and `ZooKeeper[WIP]`.
+Supported back-end is `local file`.
 In order to configure a ciao cluster, one only needs to provision the configuration back-end with the right cluster configuration data. This data is then propagated to all ciao components by the `ciao-scheduler`.
 
 The `ciao-scheduler` is the only component in a ciao cluster that interacts with the configuration
@@ -47,7 +47,6 @@ The ciao [configuration data](https://github.com/01org/ciao/blob/master/payloads
 ```
 configure:
   scheduler:
-    storage_type: string [file, etcd, zookeeper]
     storage_uri: string [The storage URI path]
   controller:
     compute_port: int
@@ -102,8 +101,7 @@ instead relies on configuration [storage back-end drivers](https://github.com/01
 Currently supported configuration storage backends are:
 
 * Local file: The local file storage URI should follow the `file://[absolute path to the configuration file]` scheme.
-* Etcd [WIP]
-* ZooKeeper [WIP]
+
 
 ##Local file
 The currently supported [local file storage back-end driver](https://github.com/01org/ciao/blob/master/configuration/file.go) stores and fetches a YAML local file that contains the configuration data. The default URI for this file is `file:///etc/ciao/configuration.yaml`.
@@ -112,7 +110,6 @@ The currently supported [local file storage back-end driver](https://github.com/
 ciao@ciao-cluster ~ $ cat /etc/ciao/configuration.yaml 
 configure:
   scheduler:
-    storage_type: file
     storage_uri: /etc/ciao/configuration.yaml
   controller:
     compute_ca: /etc/pki/ciao/csr_cert.pem
@@ -131,8 +128,3 @@ configure:
     type: glance
     url: https://ciao-cluster:9292
 ```
-
-##Etcd
-Work in progress - TBD
-##ZooKeeper
-Work in progress - TBD
