@@ -7,8 +7,8 @@
  * scrub
     * P1-https://github.com/01org/ciao/issues?q=is%3Aopen+is%3Aissue+label%3Abug+label%3AP1
 
-## Meeting Log
-
+## Full IRC log
+```
 kristenc: #startmeeting                                                         
 ciaomtgbot: kristenc: Error: A meeting topic is required, e.g., &apos;#startmeeting Infrastructure&apos;
 kristenc: #startmeeting weekly meeting                                          
@@ -216,3 +216,4 @@ ciaomtgbot: Meeting ended Thu Dec  1 17:56:28 2016 UTC.  Information about MeetB
 ciaomtgbot: Minutes:        ciao-project/2016/ciao-project.2016-12-01-17.06.html
 ciaomtgbot: Minutes (text): ciao-project/2016/ciao-project.2016-12-01-17.06.txt 
 ciaomtgbot: Log:            ciao-project/2016/ciao-project.2016-12-01-17.06.log.html
+```
