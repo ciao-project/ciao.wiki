@@ -3,6 +3,7 @@
 * [Other Meetings](Meetings#othermeetings)
 
 **Development**
+* [Contributing](https://github.com/01org/ciao/blob/master/CONTRIBUTING.md)
 * [[Release Process]]
 * [[QA]]
 * [[Vendoring FAQ]]
