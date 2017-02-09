@@ -1,0 +1,3 @@
+# Agenda
+* weekly summary
+* Opens
