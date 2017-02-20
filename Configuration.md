@@ -110,7 +110,7 @@ The currently supported [local file storage back-end driver](https://github.com/
 ciao@ciao-cluster ~ $ cat /etc/ciao/configuration.yaml 
 configure:
   scheduler:
-    storage_uri: /etc/ciao/configuration.yaml
+    storage_uri: file:///etc/ciao/configuration.yaml
   controller:
     compute_ca: /etc/pki/ciao/csr_cert.pem
     compute_cert: /etc/pki/ciao/csr_key.pem
