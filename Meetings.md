@@ -14,8 +14,3 @@ Every week at 8:30am PDT on freenode:#ciao-project.  Meetings will follow a loos
  * [[Weekly-Meeting-2017-03-02]]
  * No weekly meeting for 2017-03-09
 * [2016](https://github.com/01org/ciao/wiki/Weekly-Meetings-2016)
-
-
-# [Other Meetings](#othermeetings)
-
-TBD
