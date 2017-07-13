@@ -9,6 +9,5 @@
 * [Single Machine Development and Test Environment](https://github.com/01org/ciao/wiki/Single-Machine-Development-Environment)
 
 **Architecture**
-* [[Storage]]
 * [[Tracing]]
 * [[Configuration]]
