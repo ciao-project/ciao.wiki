@@ -1,4 +1,4 @@
-** [Weekly Meetings](Meetings#weeklymeetings) **
+**[Weekly Meetings](Meetings#weeklymeetings)**
 
 **Development**
 * [Contributing](https://github.com/01org/ciao/blob/master/CONTRIBUTING.md)
