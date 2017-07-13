@@ -1,1 +1,0 @@
-We've further abstracted the single-vm environment into a single-machine one.  The machine could be a full bare-metal host machine, or a VM for dev/test isolation.  See [https://github.com/01org/ciao/wiki/Single-Machine-Development-Environment](https://github.com/01org/ciao/wiki/Single-Machine-Development-Environment) for the up to date info.
