@@ -18,10 +18,6 @@ If a pull request is submitted for early feedback and it is not yet ready for me
 
 [[Gatekeeper schedule]]		
 
-Additionally, each component has it’s own gatekeeper who is required to review the code for their component prior to merging.  
-
-[[Package maintainers]]
-
 The master gatekeeper can chose to review or not. The master gatekeeper may also assign other people to review and require that review prior to merging.
 
 If it’s your own code for your own component and you’re the master gatekeeper, it’d be best if the other gatekeeper reviewed and merged it.
