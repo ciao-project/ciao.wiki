@@ -4,4 +4,4 @@ Developing cluster software is complicated if you must actually run a whole clus
 
 Ciao supports a simple developer setup that can be run on your host development system. This allows you to have Ciao setup on your development system from code, and deploying a virtual cluster within a few minutes.
 
-The [Ciao Developer Quickstart](https://github.com/01org/ciao/blob/master/DeveloperQuickStart.md) describes the setup in detail.
+The [Ciao Developer Quickstart](https://ciao-project.github.io/developer.html) describes the setup in detail.
